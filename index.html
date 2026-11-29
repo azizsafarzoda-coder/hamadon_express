@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0b1120">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>HAMADONI EXPRESS — Каргои Байналмилалӣ</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --dark: #0b1120;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #10b981;
+    --danger: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 92px; }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #0b1120 0%, #172554 60%, #1e40af 100%);
+    color: #fff;
+    padding: 16px 16px 20px;
+    border-bottom-left-radius: 22px;
+    border-bottom-right-radius: 22px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+  }
+  .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .brand { display: flex; align-items: center; gap: 11px; cursor: pointer; user-select: none; }
+  .logo-badge {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: linear-gradient(135deg, #38bdf8, #2563eb);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 17px; color: #fff;
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.35);
+  }
+  .brand h1 { font-size: 17px; font-weight: 800; letter-spacing: 0.5px; }
+  .brand p { font-size: 11px; color: #bae6fd; margin-top: 1px; }
+  .admin-btn {
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+    color: #fff; padding: 7px 11px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+    display: none;
+  }
+
+  /* Trust Strip */
+  .trust-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px; padding: 10px 8px; text-align: center;
+  }
+  .trust-item b { display: block; font-size: 13px; color: #38bdf8; }
+  .trust-item span { font-size: 10px; color: #e2e8f0; }
+
+  /* Container */
+  .container { max-width: 540px; margin: 0 auto; padding: 14px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* Cards */
+  .card {
+    background: var(--card); border-radius: 16px; padding: 16px;
+    margin-bottom: 14px; border: 1px solid var(--border);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+  .card-title { font-size: 15px; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; color: #0f172a; }
+
+  /* Inputs & Buttons */
+  .input-group { display: flex; gap: 8px; margin-bottom: 12px; }
+  input, select, textarea {
+    width: 100%; padding: 12px 13px; border: 1.5px solid var(--border);
+    border-radius: 12px; font-size: 14px; outline: none; background: #f8fafc;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--primary); background: #fff; }
+  .btn {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border: none; border-radius: 12px;
+    padding: 12px 16px; font-size: 14px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-success { background: linear-gradient(135deg, #10b981, #059669); }
+  .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+  .btn-danger { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+  .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 9px; }
+  .btn-xs { padding: 5px 8px; font-size: 11px; border-radius: 7px; }
+  .btn-block { width: 100%; }
+
+  /* Segmented Status Tabs */
+  .seg-tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+    background: #f1f5f9; padding: 5px; border-radius: 12px;
+  }
+  .seg-btn {
+    border: none; background: transparent; padding: 8px 4px; border-radius: 9px;
+    font-size: 11px; font-weight: 700; color: var(--muted); cursor: pointer;
+    text-align: center;
+  }
+  .seg-btn.active {
+    background: #fff; color: var(--primary); box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+  }
+  .seg-count {
+    display: inline-block; background: #e2e8f0; color: #334155;
+    padding: 1px 5px; border-radius: 99px; font-size: 10px; margin-left: 2px;
+  }
+  .seg-btn.active .seg-count { background: #dbeafe; color: #1d4ed8; }
+
+  /* Track Card with 3-Step Visual Progress */
+  .track-card {
+    background: #fff; border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 13px; margin-bottom: 10px;
+  }
+  .tc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 6px; }
+  .track-code { font-family: monospace; font-size: 15px; font-weight: 800; color: #0f172a; word-break: break-all; }
+  .track-date { font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+  .stepper { display: flex; align-items: center; justify-content: space-between; position: relative; margin-top: 6px; }
+  .step { display: flex; flex-direction: column; align-items: center; z-index: 2; width: 33.33%; text-align: center; }
+  .step-dot {
+    width: 24px; height: 24px; border-radius: 50%; background: #e2e8f0; color: #94a3b8;
+    display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800;
+    margin-bottom: 4px; border: 2px solid #fff;
+  }
+  .step.done .step-dot { background: #10b981; color: #fff; }
+  .step.current .step-dot { background: #2563eb; color: #fff; box-shadow: 0 0 0 3px #dbeafe; }
+  .step-label { font-size: 10px; font-weight: 700; color: #94a3b8; line-height: 1.2; }
+  .step.done .step-label { color: #059669; }
+  .step.current .step-label { color: #1d4ed8; }
+  .step-line {
+    position: absolute; top: 12px; left: 16%; right: 16%; height: 2.5px; background: #e2e8f0; z-index: 1;
+  }
+  .step-line-fill { height: 100%; background: #10b981; }
+
+  /* Address Box */
+  .addr-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 11px 12px; background: #f8fafc; border-radius: 12px;
+    border: 1px solid var(--border); margin-bottom: 9px; gap: 8px;
+  }
+  .addr-label { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .addr-val { font-size: 14px; font-weight: 700; color: #0f172a; word-break: break-all; margin-top: 2px; }
+  .highlight-aziz { background: #fef08a; color: #854d0e; padding: 1px 6px; border-radius: 5px; font-weight: 800; }
+
+  /* Visual Pinduoduo Mockup */
+  .pdd-mock {
+    border: 2px solid #cbd5e1; border-radius: 14px; overflow: hidden; background: #fff;
+    margin-top: 10px;
+  }
+  .pdd-top { background: #f0fdf4; color: #15803d; padding: 10px; font-size: 13px; font-weight: 700; text-align: center; border-bottom: 1px solid #dcfce7; }
+  .pdd-row { display: flex; padding: 11px 12px; border-bottom: 1px solid #f1f5f9; font-size: 13px; align-items: center; }
+  .pdd-key { width: 82px; color: #64748b; font-weight: 600; flex-shrink: 0; }
+  .pdd-v { font-weight: 700; color: #0f172a; flex: 1; }
+  .arrow-tag {
+    display: inline-block; background: #ef4444; color: #fff; font-size: 11px;
+    font-weight: 700; padding: 2px 7px; border-radius: 6px; margin-left: 6px;
+  }
+  .pdd-save { background: #e11d48; color: #fff; text-align: center; padding: 11px; font-weight: 700; font-size: 14px; margin: 10px; border-radius: 8px; }
+
+  /* Calculator */
+  .rule-box {
+    background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px;
+    padding: 11px 13px; font-size: 12px; color: #1e3a8a; margin-bottom: 12px; line-height: 1.55;
+  }
+  .result-box {
+    background: linear-gradient(135deg, #0b1120, #1e293b); color: #fff;
+    border-radius: 14px; padding: 16px; text-align: center; margin-top: 12px;
+  }
+  .result-price { font-size: 28px; font-weight: 900; color: #38bdf8; margin: 4px 0; }
+
+  /* Apps Grid */
+  .app-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 11px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 9px; background: #f8fafc; gap: 8px;
+  }
+  .app-info { display: flex; align-items: center; gap: 11px; }
+  .app-icon {
+    width: 42px; height: 42px; border-radius: 11px; display: flex;
+    align-items: center; justify-content: center; font-weight: 800; color: #fff; font-size: 14px; flex-shrink: 0;
+  }
+
+  /* Bottom Nav */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+    border-top: 1px solid var(--border); display: flex; justify-content: space-around;
+    padding: 8px 4px 14px; z-index: 50; box-shadow: 0 -4px 14px rgba(0,0,0,0.06);
+  }
+  .nav-item {
+    border: none; background: none; display: flex; flex-direction: column;
+    align-items: center; gap: 3px; color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer;
+    padding: 4px 6px;
+  }
+  .nav-item.active { color: var(--primary); }
+  .nav-icon { font-size: 20px; }
+
+  /* Floating Social Buttons */
+  .float-contacts {
+    position: fixed; right: 14px; bottom: 84px; display: flex; flex-direction: column; gap: 9px; z-index: 45;
+  }
+  .float-btn {
+    width: 46px; height: 46px; border-radius: 50%; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  }
+  .float-btn svg { width: 24px; height: 24px; fill: #ffffff; }
+
+  /* Toast */
+  .toast {
+    position: fixed; top: 80px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 99px;
+    font-size: 13px; font-weight: 700; z-index: 120; display: none;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+  }
+
+  /* Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(11,17,32,0.72); z-index: 90;
+    display: none; align-items: center; justify-content: center; padding: 14px;
+  }
+  .modal { background: #fff; border-radius: 18px; width: 100%; max-width: 480px; padding: 16px; max-height: 90vh; overflow-y: auto; }
+  .adm-tabs {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+    background: #f1f5f9; padding: 4px; border-radius: 11px; margin-bottom: 12px;
+  }
+  .adm-tab {
+    border: none; background: transparent; padding: 7px 2px; border-radius: 8px;
+    font-size: 10px; font-weight: 800; color: var(--muted); cursor: pointer; text-align: center;
+  }
+  .adm-tab.active { background: #fff; color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  .adm-sec { display: none; }
+  .adm-sec.active { display: block; }
+  .adm-label { display: block; font-size: 11px; font-weight: 700; color: #334155; margin: 8px 0 4px; }
+  .adm-item-row {
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
+    padding: 9px; margin-bottom: 7px; font-size: 12px;
+  }
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast">Нусхабардорӣ шуд!</div>
+
+<header class="header">
+  <div class="header-top">
+    <div class="brand" onclick="handleSecretLogoTap()" title="HAMADONI EXPRESS">
+      <div class="logo-badge">HE</div>
+      <div>
+        <h1>hamadon_express</h1>
+        <p>Интиқоли боэътимод аз Чин 🇨🇳 ➔ 🇹🇯</p>
+      </div>
+    </div>
+    <!-- Тугмаи Админ барои муштариёни оддӣ ПИНҲОН аст; танҳо бо 5 бор пахш кардани логотипи HE ё ?admin=1 мебарояд -->
+    <button class="admin-btn" id="adminHeaderBtn" type="button" onclick="openAdmin()">🔒 Админ</button>
+  </div>
+  <div class="trust-strip">
+    <div class="trust-item"><b id="topAutoDays">18–25 рӯз</b><span>Авто-карго</span></div>
+    <div class="trust-item"><b id="topAirDays">3–5 рӯз</b><span>Авиа-экспресс</span></div>
+    <div class="trust-item"><b id="topKgRate">28 сом/кг</b><span>Нархи дастрас</span></div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- 1. ТРЕК-КОДҲО -->
+  <section id="sec-tracks" class="section active">
+    <div class="card">
+      <div class="card-title">🔍 Пайгирии онлайн (Трек-код)</div>
+      <div class="input-group">
+        <input type="text" id="searchInput" placeholder="Трек-кодро нависед (масалан: JT5513...)" oninput="renderTracks()">
+        <button class="btn" type="button" onclick="renderTracks()">Ҷустуҷӯ</button>
+      </div>
+
+      <div class="seg-tabs">
+        <button class="seg-btn active" type="button" id="tab-ALL" onclick="filterStatus('ALL', this)">Ҳама <span class="seg-count" id="cnt-ALL">0</span></button>
+        <button class="seg-btn" type="button" id="tab-YIWU" onclick="filterStatus('Дар анбори Иву', this)">🇨🇳 Иву <span class="seg-count" id="cnt-YIWU">0</span></button>
+        <button class="seg-btn" type="button" id="tab-ROAD" onclick="filterStatus('Дар роҳ', this)">🚚 Роҳ <span class="seg-count" id="cnt-ROAD">0</span></button>
+        <button class="seg-btn" type="button" id="tab-HMD" onclick="filterStatus('Ба Ҳамадонӣ расид', this)">🇹🇯 Расид <span class="seg-count" id="cnt-HMD">0</span></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>📦 Ҳаракати борҳо</span>
+        <span style="font-size:11px; color:var(--muted); font-weight:600;">Навсозии ҳаррӯза</span>
+      </div>
+      <div id="trackList"></div>
+      <p style="font-size:11px; color:var(--muted); text-align:center; margin-top:8px;">
+        ⚖️ Вазни дақиқи бор пас аз расидан ба анбори Ҳамадонӣ баркашида мешавад.
+      </p>
+    </div>
+  </section>
+
+  <!-- 2. СУРОҒАҲО -->
+  <section id="sec-address" class="section">
+    <div class="card">
+      <div class="card-title">🇨🇳 Суроғаи анбори мо дар Чин (Иву)</div>
+      <p style="font-size:12px; color:#b91c1c; font-weight:700; margin-bottom:10px; background:#fef2f2; padding:8px 10px; border-radius:9px;">
+        ⚠️ Муҳим: Дар ду ҷой калимаи <b>AZIZ</b> бошад, то боратон бетаъхир ба номи шумо сабт шавад!
+      </p>
+
+      <div class="addr-row">
+        <div>
+          <div class="addr-label">收货人 (Номи гиранда)</div>
+          <div class="addr-val"><span class="highlight-aziz" id="dispReceiver">AZIZ</span></div>
+        </div>
+        <button class="btn btn-sm" type="button" onclick="copyText(siteData.receiver)">Нусха</button>
+      </div>
+
+      <div class="addr-row">
+        <div>
+          <div class="addr-label">手机号 (Рақами телефон)</div>
+          <div class="addr-val" id="dispPhone">18258983190</div>
+        </div>
+        <button class="btn btn-sm" type="button" onclick="copyText(siteData.phone)">Нусха</button>
+      </div>
+
+      <div class="addr-row">
+        <div>
+          <div class="addr-label">地区 (Вилоят ва шаҳр)</div>
+          <div class="addr-val" id="dispRegion">浙江省 金华市 义乌市</div>
+        </div>
+        <button class="btn btn-sm" type="button" onclick="copyText(siteData.region)">Нусха</button>
+      </div>
+
+      <div class="addr-row">
+        <div>
+          <div class="addr-label">详细地址 (Суроғаи пурра — ном ва рақами худро нависед)</div>
+          <div class="addr-val" id="dispDetail">福田街道 湖塘通福5区21栋3单元123仓库 <span class="highlight-aziz">aziz</span>(ном ва тилфон)</div>
+        </div>
+        <button class="btn btn-sm" type="button" onclick="copyText(siteData.detail)">Нусха</button>
+      </div>
+
+      <button class="btn btn-success btn-block" type="button" style="margin-top:6px;" onclick="copyFullAddress()">
+        📋 Нусхабардории пурраи суроға (якҷоя)
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🇹🇯 Суроғаи қабули бор дар Тоҷикистон</div>
+      <div class="addr-row">
+        <div>
+          <div class="addr-label">Нуқтаи супоридани борҳо</div>
+          <div class="addr-val" id="dispTjAddress">Ноҳияи Ҳамадонӣ, Бозори Марказӣ, назди столовои апаи Арафа</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; margin-top:8px;">
+        <a id="dispMapLink" href="https://maps.google.com/?q=Hamadoni+Tajikistan" target="_blank" class="btn btn-outline" style="flex:1; text-decoration:none;">🗺 Google Maps</a>
+        <a id="dispWaBtn" href="https://wa.me/8618871475952" target="_blank" class="btn btn-success" style="flex:1; text-decoration:none;">💬 WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ДАСТУРАМАЛ -->
+  <section id="sec-guide" class="section">
+    <div class="card">
+      <div class="card-title">📸 Намунаи пур кардани адрес (Pinduoduo / 1688)</div>
+      <p style="font-size:12px; color:var(--muted); line-height:1.5;">
+        Суроғаро айнан мисли ин намуна пур кунед ва дар охираш ному рақами телефони Тоҷикистонии худро нависед:
+      </p>
+
+      <div class="pdd-mock">
+        <div class="pdd-top">✅ 识别到收货信息，可直接修改</div>
+        <div class="pdd-row">
+          <div class="pdd-key">收货人</div>
+          <div class="pdd-v"><span class="highlight-aziz" id="mockReceiver">AZIZ</span> <span class="arrow-tag">⬅️ Ҷойи 1-ум</span></div>
+        </div>
+        <div class="pdd-row">
+          <div class="pdd-key">手机号</div>
+          <div class="pdd-v" id="mockPhone">18258983190</div>
+        </div>
+        <div class="pdd-row">
+          <div class="pdd-key">地区</div>
+          <div class="pdd-v" id="mockRegion">浙江省 金华市 义乌市</div>
+        </div>
+        <div class="pdd-row">
+          <div class="pdd-key">详细地址</div>
+          <div class="pdd-v">
+            <span id="mockDetail">福田街道 湖塘通福5区21栋3单元123仓库 aziz(ном ва тилфон)</span>
+            <div style="margin-top:4px;"><span class="arrow-tag" style="margin-left:0;">⬆️ Ҷойи 2-юм (Ном ва рақами худро нависед)</span></div>
+          </div>
+        </div>
+        <div class="pdd-save">保存 (Захира кардан)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🎬 Дарсҳои ройгони фармоиш</div>
+      <p id="dispGuideText" style="font-size:12px; color:#334155; line-height:1.6; margin-bottom:10px;">
+        Мо ба мизоҷони худ тарзи фармоиш додан аз <b>Pinduoduo, 1688, Taobao ва Poizon</b>-ро бе миёнарав ва ройгон меомӯзонем!
+      </p>
+      <div id="extraGuidesContainer"></div>
+      <a id="dispGuideTgLink" href="https://t.me/HAMADONCARGO" target="_blank" class="btn btn-block" style="text-decoration:none;">
+        ▶️ Омӯзиши ройгон дар Telegram (@HAMADONCARGO)
+      </a>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🚫 Молҳои манъшуда (Оварданашон мумкин нест)</div>
+      <div id="dispBannedText" style="font-size:12px; color:#475569; line-height:1.65;">
+        ❌ Батареяҳои калон ва PowerBank-ҳои беиҷозат<br>
+        ❌ Моеъҳои оташгиранда, атрҳои спиртдор ва баллонҳои газ<br>
+        ❌ Доруворӣ, моддаҳои кимиёвӣ ва ашёи тезу бурранда<br>
+        ❌ Молҳои шишагии бе бастабандии мустаҳкам (бе маслиҳати пешакӣ)
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. КАЛКУЛЯТОР ВА НАРХНОМА -->
+  <section id="sec-calc" class="section">
+    <div class="card">
+      <div class="card-title">⚖️ Калкулятори вазн ва нарх</div>
+      <div class="rule-box">
+        <b>📌 Қоидаи ҳисоби вазн (қадами 500г):</b><br>
+        • Аз <b>1г то 499г</b> ➔ <b>500г (0.5 кг)</b> ҳисоб мешавад.<br>
+        • Аз <b>501г то 999г</b> ➔ <b>1000г (1.0 кг)</b> ҳисоб мешавад.<br>
+        • Ҳамин тавр барои ҳар 500 грамм (масалан: 1.2 кг ➔ 1.5 кг).
+      </div>
+
+      <label style="font-size:12px; font-weight:700; color:var(--muted);">Вазни борро бо ГРАММ ворид кунед:</label>
+      <div class="input-group" style="margin-top:4px;">
+        <input type="number" id="weightGrams" placeholder="Масалан: 350 ё 1200" oninput="calcWeight()">
+      </div>
+
+      <label style="font-size:12px; font-weight:700; color:var(--muted);">Нархи 1 кг (Сомонӣ):</label>
+      <div class="input-group" style="margin-top:4px;">
+        <input type="number" id="rateSomoni" value="28" oninput="calcWeight()">
+      </div>
+
+      <div class="result-box">
+        <div style="font-size:12px; color:#94a3b8;">Вазни ҳисобшаванда: <b id="billedWeightText" style="color:#fff;">0 кг</b></div>
+        <div class="result-price" id="totalSomoniText">0.00 сомонӣ</div>
+        <div style="font-size:11px; color:#cbd5e1;" id="ruleExplainText">Вазнро ворид кунед</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>📐 Ҳисобкунаки Куб (м³)</span>
+        <span style="font-size:11px; background:#dbeafe; color:#1d4ed8; padding:3px 8px; border-radius:99px;" id="cubeRateBadge">1 м³ = 2600 сом</span>
+      </div>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">Андозаи қуттиро бо <b>сантиметр (см)</b> нависед:</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:10px;">
+        <input type="number" id="dimL" placeholder="Дарозӣ (см)" oninput="calcCube()">
+        <input type="number" id="dimW" placeholder="Бар (см)" oninput="calcCube()">
+        <input type="number" id="dimH" placeholder="Баландӣ (см)" oninput="calcCube()">
+      </div>
+      <div style="background:#f8fafc; padding:12px; border-radius:12px; border:1px solid var(--border); text-align:center;">
+        <div style="margin-bottom:4px;">
+          <span style="font-size:13px; color:var(--muted);">Ҳаҷми умумӣ: </span>
+          <b style="font-size:17px; color:var(--primary);" id="cubeResult">0.000 м³ (куб)</b>
+        </div>
+        <div>
+          <span style="font-size:13px; color:var(--muted);">Нархи куб: </span>
+          <b style="font-size:18px; color:#059669;" id="cubePriceResult">0.00 сомонӣ</b>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. БАРНОМАҲО -->
+  <section id="sec-apps" class="section">
+    <div class="card">
+      <div class="card-title">📲 Барномаҳо барои харид аз Чин</div>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+        Барномаҳои расмиро зеркашӣ кунед ва бо суроғаи мо фармоиш диҳед:
+      </p>
+      <div id="appsContainer"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📱 Насби HAMADONI EXPRESS ба экран</div>
+      <p style="font-size:12px; color:#334155; line-height:1.6;">
+        Барои он ки ин саҳифа мисли барнома дар экрани телефонатон бошад:<br>
+        • <b>Дар iPhone (Safari):</b> Тугмаи <b>«Поделиться» (⬆️)</b> ➔ <b>«На экран Домой»</b>.<br>
+        • <b>Дар Android (Chrome):</b> Се нуқтаи боло <b>(⋮)</b> ➔ <b>«Добавить на гл. экран»</b>.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<!-- Floating Social Links -->
+<div class="float-contacts">
+  <a id="floatWa" href="https://wa.me/8618871475952" target="_blank" class="float-btn" style="background:#25D366;" title="WhatsApp">
+    <svg viewBox="0 0 32 32"><path d="M16 .5C7.44.5.5 7.44.5 16c0 2.73.71 5.39 2.06 7.74L.38 31.62l8.08-2.12A15.42 15.42 0 0016 31.5c8.56 0 15.5-6.94 15.5-15.5S24.56.5 16 .5zm0 28.38c-2.42 0-4.79-.65-6.86-1.88l-.49-.29-4.79 1.26 1.28-4.67-.32-.51A12.82 12.82 0 013.12 16C3.12 8.9 8.9 3.12 16 3.12S28.88 8.9 28.88 16 23.1 28.88 16 28.88zm7.06-9.64c-.39-.19-2.29-1.13-2.64-1.26-.36-.13-.62-.19-.88.19-.26.39-1 1.26-1.23 1.52-.23.26-.45.29-.84.1-.39-.19-1.64-.6-3.12-1.93-1.15-1.03-1.93-2.3-2.16-2.69-.23-.39-.02-.6.17-.79.18-.18.39-.45.58-.68.19-.23.26-.39.39-.65.13-.26.06-.49-.03-.68-.1-.19-.88-2.11-1.2-2.89-.32-.76-.64-.66-.88-.67h-.75c-.26 0-.68.1-1.03.49-.36.39-1.36 1.33-1.36 3.24s1.39 3.76 1.59 4.02c.19.26 2.74 4.18 6.64 5.86.93.4 1.65.64 2.21.82.93.3 1.78.26 2.45.16.75-.11 2.29-.94 2.61-1.84.32-.91.32-1.68.23-1.84-.1-.16-.36-.26-.75-.45z"/></svg>
+  </a>
+  <a id="floatTg" href="https://t.me/HAMADONCARGO" target="_blank" class="float-btn" style="background:#0088cc;" title="Telegram">
+    <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+  </a>
+  <a id="floatIg" href="https://instagram.com/HAMADON_EXPRESS" target="_blank" class="float-btn" style="background:radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%,#d6249f 60%,#285AEB 90%);" title="Instagram">
+    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+  </a>
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <button class="nav-item active" type="button" onclick="switchTab('sec-tracks', this)">
+    <span class="nav-icon">📦</span>
+    <span>Трек-кодҳо</span>
+  </button>
+  <button class="nav-item" type="button" onclick="switchTab('sec-address', this)">
+    <span class="nav-icon">📍</span>
+    <span>Адресҳо</span>
+  </button>
+  <button class="nav-item" type="button" onclick="switchTab('sec-guide', this)">
+    <span class="nav-icon">🎬</span>
+    <span>Дастурамал</span>
+  </button>
+  <button class="nav-item" type="button" onclick="switchTab('sec-calc', this)">
+    <span class="nav-icon">🧮</span>
+    <span>Калкулятор</span>
+  </button>
+  <button class="nav-item" type="button" onclick="switchTab('sec-apps', this)">
+    <span class="nav-icon">📲</span>
+    <span>Барномаҳо</span>
+  </button>
+</nav>
+
+<!-- Admin Modal -->
+<div class="modal-bg" id="adminModal">
+  <div class="modal">
+    <div class="card-title">
+      <span>🔐 Идоракунии пурраи Админ</span>
+      <button class="btn btn-sm btn-outline" type="button" onclick="closeAdmin()">✕</button>
+    </div>
+
+    <div id="adminLoginBox">
+      <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">Рамзи махфии Админро ворид кунед:</p>
+      <div class="input-group">
+        <input type="password" id="adminPassInput" placeholder="Рамз...">
+        <button class="btn" type="button" onclick="checkAdminPass()">Вуруд</button>
+      </div>
+    </div>
+
+    <div id="adminPanelBox" style="display:none;">
+      <div class="adm-tabs">
+        <button type="button" class="adm-tab active" onclick="switchAdminTab('adm-tracks', this)">📦 Трекҳо</button>
+        <button type="button" class="adm-tab" onclick="switchAdminTab('adm-addr', this)">📍 Адрес</button>
+        <button type="button" class="adm-tab" onclick="switchAdminTab('adm-guide', this)">🎬 Дарсҳо</button>
+        <button type="button" class="adm-tab" onclick="switchAdminTab('adm-calc', this)">🧮 Нархҳо</button>
+        <button type="button" class="adm-tab" onclick="switchAdminTab('adm-apps', this)">📲 Барнома</button>
+      </div>
+
+      <!-- 1. ТРЕК-КОДҲО (Илова + Тағйири рақам, сана ва марҳила) -->
+      <div id="adm-tracks" class="adm-sec active">
+        <label class="adm-label">Санаи партия (Таърихи рӯз):</label>
+        <input type="date" id="newTrackDate">
+
+        <label class="adm-label">Марҳилаи бор:</label>
+        <select id="newStatus">
+          <option value="Дар анбори Иву">🇨🇳 Дар анбори Иву</option>
+          <option value="Дар роҳ">🚚 Дар роҳ (ба Тоҷикистон)</option>
+          <option value="Ба Ҳамадонӣ расид">🇹🇯 Ба Ҳамадонӣ расид</option>
+        </select>
+
+        <label class="adm-label">Трек-кодҳои нав (ҳар як код дар сатри нав):</label>
+        <textarea id="bulkTracks" rows="3" placeholder="JT5513051999907&#10;YT8878172052380"></textarea>
+
+        <button class="btn btn-success btn-block" type="button" style="margin-top:8px;" onclick="addTracks()">➕ Илова кардани трек-кодҳо</button>
+
+        <div style="border-top:1px solid var(--border); margin-top:12px; padding-top:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <b style="font-size:12px;">Таҳрири кодҳо, сана ва марҳила (<span id="admTrackCount">0</span>):</b>
+            <button class="btn btn-xs btn-danger" type="button" onclick="clearAllTracks()">🗑 Пок кардани ҳама</button>
+          </div>
+          <div id="adminTrackEditorList" style="max-height:240px; overflow-y:auto;"></div>
+        </div>
+      </div>
+
+      <!-- 2. АДРЕСҲО ВА ТАМОС -->
+      <div id="adm-addr" class="adm-sec">
+        <label class="adm-label">收货人 (Номи гиранда дар Чин):</label>
+        <input type="text" id="admReceiver">
+
+        <label class="adm-label">手机号 (Телефони анбори Чин):</label>
+        <input type="text" id="admPhone">
+
+        <label class="adm-label">地区 (Вилоят ва шаҳр):</label>
+        <input type="text" id="admRegion">
+
+        <label class="adm-label">详细地址 (Суроғаи пурраи анбори Чин):</label>
+        <textarea id="admDetail" rows="2"></textarea>
+
+        <label class="adm-label">🇹🇯 Суроғаи қабули бор дар Ҳамадонӣ:</label>
+        <input type="text" id="admTjAddr">
+
+        <label class="adm-label">Рақами WhatsApp (бе +):</label>
+        <input type="text" id="admWa">
+
+        <label class="adm-label">Линки Telegram:</label>
+        <input type="text" id="admTg">
+
+        <label class="adm-label">Линки Instagram:</label>
+        <input type="text" id="admIg">
+
+        <button class="btn btn-block" type="button" style="margin-top:10px;" onclick="saveAddressSettings()">💾 Захираи суроғаҳо</button>
+      </div>
+
+      <!-- 3. ДАСТУРАМАЛ ВА МОЛҲОИ МАНЪШУДА -->
+      <div id="adm-guide" class="adm-sec">
+        <label class="adm-label">Матни дарсҳои ройгон:</label>
+        <textarea id="admGuideText" rows="2"></textarea>
+
+        <label class="adm-label">Линки канали омӯзишӣ (Telegram/YouTube):</label>
+        <input type="text" id="admGuideLink">
+
+        <label class="adm-label">Молҳои манъшуда (ҳар сатр алоҳида):</label>
+        <textarea id="admBannedText" rows="3"></textarea>
+
+        <button class="btn btn-block" type="button" style="margin-top:8px;" onclick="saveGuideSettings()">💾 Захираи дастурамал</button>
+
+        <div style="border-top:1px solid var(--border); margin-top:12px; padding-top:10px;">
+          <b style="font-size:12px;">➕ Иловаи дарс ё видеои нав:</b>
+          <input type="text" id="newGuideTitle" placeholder="Номи дарс (мисол: Тарзи пардохт дар Alipay)" style="margin-top:6px;">
+          <input type="url" id="newGuideUrl" placeholder="Линки видео ё пост (https://...)" style="margin-top:6px;">
+          <button class="btn btn-success btn-sm btn-block" type="button" style="margin-top:6px;" onclick="addExtraGuide()">Иловаи дарс</button>
+          <div id="admExtraGuidesList" style="margin-top:8px;"></div>
+        </div>
+      </div>
+
+      <!-- 4. НАРХНОМА ВА КАЛКУЛЯТОР -->
+      <div id="adm-calc" class="adm-sec">
+        <label class="adm-label">Нархи 1 кг Авто-карго (Сомонӣ):</label>
+        <input type="number" id="admKgRate" step="0.5">
+
+        <label class="adm-label">Нархи 1 Куб / м³ (Сомонӣ):</label>
+        <input type="number" id="admCubeRate" step="10">
+
+        <label class="adm-label">Мӯҳлати Авто-карго (дар болои саҳифа):</label>
+        <input type="text" id="admAutoDays">
+
+        <label class="adm-label">Мӯҳлати Авиа-экспресс (дар болои саҳифа):</label>
+        <input type="text" id="admAirDays">
+
+        <button class="btn btn-block" type="button" style="margin-top:10px;" onclick="savePricingSettings()">💾 Захираи нархнома</button>
+      </div>
+
+      <!-- 5. БАРНОМАҲО -->
+      <div id="adm-apps" class="adm-sec">
+        <b style="font-size:12px;">➕ Илова кардани барномаи нав:</b>
+        <input type="text" id="newAppBadge" placeholder="Кӯтоҳ (мисол: PDD ё VPN)" style="margin-top:6px;">
+        <input type="text" id="newAppName" placeholder="Номи барнома (мисол: Pinduoduo)" style="margin-top:6px;">
+        <input type="text" id="newAppDesc" placeholder="Тавсифи кӯтоҳ" style="margin-top:6px;">
+        <input type="url" id="newAppUrl" placeholder="Линки зеркашӣ (https://...)" style="margin-top:6px;">
+        <button class="btn btn-success btn-sm btn-block" type="button" style="margin-top:6px;" onclick="addAppItem()">Иловаи барнома</button>
+
+        <div style="border-top:1px solid var(--border); margin-top:12px; padding-top:8px;">
+          <b style="font-size:12px;">Рӯйхати барномаҳои мавҷуда:</b>
+          <div id="admAppsList" style="margin-top:6px;"></div>
+        </div>
+      </div>
+
+      <!-- Ҳифзи дастрасӣ ва баромад -->
+      <div style="border-top:1px solid var(--border); margin-top:12px; padding-top:10px; display:flex; gap:8px;">
+        <button class="btn btn-sm btn-outline" type="button" style="flex:1;" onclick="lockAndHideAdmin()">🔒 Бастан ва пинҳон кардан</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Рамзи махфии Админ
+  const ADMIN_SECRET_CODE = '1234';
+  const STORAGE_KEY = 'hmd_express_full_v5';
+  const CLOUD_CONFIG_KEY = 'hmd_cloud_sync_v1';
+
+  const defaultData = {
+    kgRate: 28,
+    cubeRate: 2600,
+    autoDays: '18–25 рӯз',
+    airDays: '3–5 рӯз',
+    receiver: 'AZIZ',
+    phone: '18258983190',
+    region: '浙江省 金华市 义乌市',
+    detail: '福田街道 湖塘通福5区21栋3单元123仓库 aziz(ном ва тилфон)',
+    tjAddress: 'Ноҳияи Ҳамадонӣ, Бозори Марказӣ, назди столовои апаи Арафа',
+    whatsapp: '8618871475952',
+    telegram: 'https://t.me/HAMADONCARGO',
+    instagram: 'https://instagram.com/HAMADON_EXPRESS',
+    guideText: 'Мо ба мизоҷони худ тарзи фармоиш додан аз Pinduoduo, 1688, Taobao ва Poizon-ро бе миёнарав ва ройгон меомӯзонем!',
+    guideLink: 'https://t.me/HAMADONCARGO',
+    bannedText: '❌ Батареяҳои калон ва PowerBank-ҳои беиҷозат\n❌ Моеъҳои оташгиранда, атрҳои спиртдор ва баллонҳои газ\n❌ Доруворӣ, моддаҳои кимиёвӣ ва ашёи тезу бурранда\n❌ Молҳои шишагии бе бастабандии мустаҳкам (бе маслиҳати пешакӣ)',
+    extraGuides: [],
+    apps: [
+      { badge: 'PDD', color: '#e11d48', name: 'Pinduoduo (拼多多)', desc: 'Харидҳои арзон ва чакана', url: 'https://mobile.yangkeduo.com/' },
+      { badge: '1688', color: '#f97316', name: '1688 (Оптом / Заводҳо)', desc: 'Нархи яклухт бевосита аз Чин', url: 'https://m.1688.com/' },
+      { badge: 'TB', color: '#ea580c', name: 'Taobao (淘宝)', desc: 'Интихоби васеи либос ва техника', url: 'https://main.m.taobao.com/' },
+      { badge: '得物', color: '#0f172a', name: 'Poizon / Dewu (得物)', desc: 'Пойафзол ва брендҳои оригинал', url: 'https://www.dewu.com/' }
+    ],
+    tracks: [
+      { code: '777464049909990', date: '2026-11-28', status: 'Дар роҳ' },
+      { code: 'JT5513051999907', date: '2026-11-28', status: 'Дар анбори Иву' },
+      { code: 'JT5504677251973', date: '2026-11-28', status: 'Дар анбори Иву' },
+      { code: 'YT8878172052380', date: '2026-11-25', status: 'Дар роҳ' },
+      { code: '79113847396301', date: '2026-11-21', status: 'Ба Ҳамадонӣ расид' }
+    ]
+  };
+
+  let siteData = loadSiteData();
+  let currentStatusFilter = 'ALL';
+  let adminUnlocked = false;
+  let secretTapCount = 0;
+  let secretTapTimer = null;
+
+  function getCloudConfig() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(CLOUD_CONFIG_KEY));
+      if (saved && saved.binId) return saved;
+    } catch (e) {}
+    return { binId: '6b0bbf239ae09061bb8790f3', apiKey: '$2a$10$mG/BVKuOjgmn.aGFKL/WAeE8eKAH95d4u5mhOv.UQRPqzHt7EZ8cC' };
+  }
+
+  function saveCloudConfig(cfg) {
+    try {
+      localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify(cfg));
+    } catch (e) {}
+  }
+
+  function loadSiteData() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && typeof saved === 'object') {
+        return Object.assign({}, defaultData, saved);
+      }
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(defaultData));
+  }
+
+  function saveSiteData() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+    } catch (e) {}
+    pushDataToCloud();
+  }
+
+  function pushDataToCloud() {
+    const cfg = getCloudConfig();
+    if (!cfg.binId) return;
+    const headers = { 'Content-Type': 'application/json' };
+    if (cfg.apiKey) headers['X-Master-Key'] = cfg.apiKey;
+    fetch('https://api.jsonbin.io/v3/b/' + encodeURIComponent(cfg.binId), {
+      method: 'PUT',
+      headers: headers,
+      body: JSON.stringify(siteData)
+    }).then(function(res) {
+      if (res.ok) showToast('☁️ Барои ҳамаи муштариён онлайн сабт шуд!');
+    }).catch(function() {});
+  }
+
+  function pullDataFromCloud() {
+    const cfg = getCloudConfig();
+    if (!cfg.binId) return;
+    const headers = {};
+    if (cfg.apiKey) headers['X-Master-Key'] = cfg.apiKey;
+    fetch('https://api.jsonbin.io/v3/b/' + encodeURIComponent(cfg.binId) + '/latest', {
+      headers: headers
+    }).then(function(res) {
+      return res.json();
+    }).then(function(json) {
+      const remote = json && json.record ? json.record : json;
+      if (remote && typeof remote === 'object' && Array.isArray(remote.tracks)) {
+        siteData = Object.assign({}, defaultData, remote);
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData)); } catch (e) {}
+        applySiteContent();
+        renderTracks();
+      }
+    }).catch(function() {});
+  }
+
+  function handleSecretLogoTap() {
+    secretTapCount++;
+    clearTimeout(secretTapTimer);
+    if (secretTapCount >= 5) {
+      secretTapCount = 0;
+      document.getElementById('adminHeaderBtn').style.display = 'inline-block';
+      openAdmin();
+      return;
+    }
+    secretTapTimer = setTimeout(function() { secretTapCount = 0; }, 1800);
+  }
+
+  if (window.location.search.indexOf('admin=1') !== -1) {
+    document.getElementById('adminHeaderBtn').style.display = 'inline-block';
+  }
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+  }
+
+  function switchTab(secId, el) {
+    var sections = document.querySelectorAll('.section');
+    for (var i = 0; i < sections.length; i++) sections[i].classList.remove('active');
+    var target = document.getElementById(secId);
+    if (target) target.classList.add('active');
+
+    var navs = document.querySelectorAll('.nav-item');
+    for (var j = 0; j < navs.length; j++) navs[j].classList.remove('active');
+    if (el) el.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(function() { t.style.display = 'none'; }, 2100);
+  }
+
+  function copyText(txt) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function() {
+        showToast('✅ Нусхабардорӣ шуд!');
+      }).catch(function() { fallbackCopy(txt); });
+    } else {
+      fallbackCopy(txt);
+    }
+  }
+
+  function fallbackCopy(txt) {
+    var ta = document.createElement('textarea');
+    ta.value = txt;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('✅ Нусхабардорӣ шуд!');
+  }
+
+  function copyFullAddress() {
+    var full = siteData.receiver + "\n" + siteData.phone + "\n" + siteData.region + "\n" + siteData.detail;
+    copyText(full);
+  }
+
+  function applySiteContent() {
+    document.getElementById('topAutoDays').textContent = siteData.autoDays;
+    document.getElementById('topAirDays').textContent = siteData.airDays;
+    document.getElementById('topKgRate').textContent = siteData.kgRate + ' сом/кг';
+    document.getElementById('rateSomoni').value = siteData.kgRate;
+    document.getElementById('cubeRateBadge').textContent = '1 м³ = ' + siteData.cubeRate + ' сом';
+
+    document.getElementById('dispReceiver').textContent = siteData.receiver;
+    document.getElementById('dispPhone').textContent = siteData.phone;
+    document.getElementById('dispRegion').textContent = siteData.region;
+    document.getElementById('dispDetail').innerHTML = esc(siteData.detail);
+    document.getElementById('dispTjAddress').textContent = siteData.tjAddress;
+    document.getElementById('dispWaBtn').href = 'https://wa.me/' + siteData.whatsapp;
+
+    document.getElementById('mockReceiver').textContent = siteData.receiver;
+    document.getElementById('mockPhone').textContent = siteData.phone;
+    document.getElementById('mockRegion').textContent = siteData.region;
+    document.getElementById('mockDetail').textContent = siteData.detail;
+
+    document.getElementById('dispGuideText').textContent = siteData.guideText;
+    document.getElementById('dispGuideTgLink').href = siteData.guideLink;
+    document.getElementById('dispBannedText').innerHTML = esc(siteData.bannedText).replace(/\n/g, '<br>');
+
+    var extraHtml = '';
+    for (var g = 0; g < siteData.extraGuides.length; g++) {
+      var eg = siteData.extraGuides[g];
+      extraHtml += '<a href="' + esc(eg.url) + '" target="_blank" class="btn btn-outline btn-block" style="text-decoration:none; margin-bottom:8px;">🎬 ' + esc(eg.title) + '</a>';
+    }
+    document.getElementById('extraGuidesContainer').innerHTML = extraHtml;
+
+    document.getElementById('floatWa').href = 'https://wa.me/' + siteData.whatsapp;
+    document.getElementById('floatTg').href = siteData.telegram;
+    document.getElementById('floatIg').href = siteData.instagram;
+
+    var appsHtml = '';
+    for (var a = 0; a < siteData.apps.length; a++) {
+      var app = siteData.apps[a];
+      appsHtml += '<div class="app-item">' +
+        '<div class="app-info">' +
+          '<div class="app-icon" style="background:' + esc(app.color || '#2563eb') + ';">' + esc(app.badge || 'APP') + '</div>' +
+          '<div>' +
+            '<div style="font-weight:700; font-size:14px;">' + esc(app.name) + '</div>' +
+            '<div style="font-size:11px; color:var(--muted);">' + esc(app.desc) + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<a href="' + esc(app.url) + '" target="_blank" class="btn btn-sm" style="text-decoration:none;">Зеркашӣ</a>' +
+      '</div>';
+    }
+    document.getElementById('appsContainer').innerHTML = appsHtml;
+
+    calcWeight();
+    calcCube();
+  }
+
+  function filterStatus(st, btnEl) {
+    currentStatusFilter = st;
+    var btns = document.querySelectorAll('.seg-btn');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+    if (btnEl) btnEl.classList.add('active');
+    renderTracks();
+  }
+
+  function updateCounts() {
+    var tracks = siteData.tracks;
+    document.getElementById('cnt-ALL').textContent = tracks.length;
+    document.getElementById('cnt-YIWU').textContent = tracks.filter(function(t) { return t.status === 'Дар анбори Иву'; }).length;
+    document.getElementById('cnt-ROAD').textContent = tracks.filter(function(t) { return t.status === 'Дар роҳ'; }).length;
+    document.getElementById('cnt-HMD').textContent = tracks.filter(function(t) { return t.status === 'Ба Ҳамадонӣ расид'; }).length;
+  }
+
+  function renderTracks() {
+    updateCounts();
+    var q = document.getElementById('searchInput').value.trim().toUpperCase();
+    var list = document.getElementById('trackList');
+    var filtered = siteData.tracks.filter(function(t) {
+      var matchCode = t.code.toUpperCase().indexOf(q) !== -1;
+      var matchStatus = currentStatusFilter === 'ALL' || t.status === currentStatusFilter;
+      return matchCode && matchStatus;
+    });
+
+    if (filtered.length === 0) {
+      list.innerHTML = '<div style="text-align:center; padding:22px; color:var(--muted); font-size:13px;">Трек-код дар ин бахш ёфт нашуд.</div>';
+      return;
+    }
+
+    var html = '';
+    for (var i = 0; i < filtered.length; i++) {
+      var t = filtered[i];
+      var stepNum = 1;
+      if (t.status === 'Дар роҳ') stepNum = 2;
+      if (t.status === 'Ба Ҳамадонӣ расид') stepNum = 3;
+
+      var fillWidth = stepNum === 1 ? '0%' : (stepNum === 2 ? '50%' : '100%');
+      var s1Class = stepNum > 1 ? 'done' : 'current';
+      var s2Class = stepNum > 2 ? 'done' : (stepNum === 2 ? 'current' : '');
+      var s3Class = stepNum === 3 ? 'done current' : '';
+
+      html += '<div class="track-card">' +
+        '<div class="tc-top">' +
+          '<span class="track-code">' + esc(t.code) + '</span>' +
+          '<span class="track-date">📅 ' + esc(t.date) + '</span>' +
+        '</div>' +
+        '<div class="stepper">' +
+          '<div class="step-line"><div class="step-line-fill" style="width:' + fillWidth + ';"></div></div>' +
+          '<div class="step ' + s1Class + '">' +
+            '<div class="step-dot">' + (stepNum > 1 ? '✓' : '1') + '</div>' +
+            '<div class="step-label">Анбори Иву</div>' +
+          '</div>' +
+          '<div class="step ' + s2Class + '">' +
+            '<div class="step-dot">' + (stepNum > 2 ? '✓' : '2') + '</div>' +
+            '<div class="step-label">Дар роҳ</div>' +
+          '</div>' +
+          '<div class="step ' + s3Class + '">' +
+            '<div class="step-dot">' + (stepNum === 3 ? '✓' : '3') + '</div>' +
+            '<div class="step-label">Ҳамадонӣ</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }
+    list.innerHTML = html;
+  }
+
+  function calcWeight() {
+    var g = parseFloat(document.getElementById('weightGrams').value);
+    var rate = parseFloat(document.getElementById('rateSomoni').value) || siteData.kgRate;
+    if (!g || g <= 0) {
+      document.getElementById('billedWeightText').textContent = '0 кг';
+      document.getElementById('totalSomoniText').textContent = '0.00 сомонӣ';
+      document.getElementById('ruleExplainText').textContent = 'Вазнро ворид кунед';
+      return;
+    }
+    var billedGrams = Math.ceil(g / 500) * 500;
+    var billedKg = billedGrams / 1000;
+    var price = billedKg * rate;
+
+    document.getElementById('billedWeightText').textContent = billedGrams + ' г (' + billedKg.toFixed(1) + ' кг)';
+    document.getElementById('totalSomoniText').textContent = price.toFixed(2) + ' сомонӣ';
+    document.getElementById('ruleExplainText').textContent = 'Вазни воқеӣ: ' + g + 'г ➔ Мувофиқи қоида ' + billedGrams + 'г (' + billedKg + ' кг) ҳисоб шуд';
+  }
+
+  function calcCube() {
+    var l = parseFloat(document.getElementById('dimL').value) || 0;
+    var w = parseFloat(document.getElementById('dimW').value) || 0;
+    var h = parseFloat(document.getElementById('dimH').value) || 0;
+    var cube = (l / 100) * (w / 100) * (h / 100);
+    var cubePrice = cube * (parseFloat(siteData.cubeRate) || 2600);
+    document.getElementById('cubeResult').textContent = cube.toFixed(3) + ' м³ (куб)';
+    document.getElementById('cubePriceResult').textContent = cubePrice.toFixed(2) + ' сомонӣ';
+  }
+
+  function openAdmin() {
+    document.getElementById('adminModal').style.display = 'flex';
+    if (adminUnlocked) {
+      document.getElementById('adminLoginBox').style.display = 'none';
+      document.getElementById('adminPanelBox').style.display = 'block';
+      populateAdminFields();
+    } else {
+      document.getElementById('adminLoginBox').style.display = 'block';
+      document.getElementById('adminPanelBox').style.display = 'none';
+      document.getElementById('adminPassInput').value = '';
+    }
+  }
+
+  function closeAdmin() {
+    document.getElementById('adminModal').style.display = 'none';
+  }
+
+  function lockAndHideAdmin() {
+    adminUnlocked = false;
+    document.getElementById('adminHeaderBtn').style.display = 'none';
+    closeAdmin();
+    showToast('🔒 Панели Админ баста ва пинҳон шуд');
+  }
+
+  function checkAdminPass() {
+    if (document.getElementById('adminPassInput').value.trim() === ADMIN_SECRET_CODE) {
+      adminUnlocked = true;
+      document.getElementById('adminLoginBox').style.display = 'none';
+      document.getElementById('adminPanelBox').style.display = 'block';
+      populateAdminFields();
+      showToast('🔓 Хуш омадед, Админ!');
+    } else {
+      alert('Рамз нодуруст аст!');
+    }
+  }
+
+  function switchAdminTab(secId, btn) {
+    var secs = document.querySelectorAll('.adm-sec');
+    for (var i = 0; i < secs.length; i++) secs[i].classList.remove('active');
+    document.getElementById(secId).classList.add('active');
+
+    var tabs = document.querySelectorAll('.adm-tab');
+    for (var j = 0; j < tabs.length; j++) tabs[j].classList.remove('active');
+    if (btn) btn.classList.add('active');
+  }
+
+  function populateAdminFields() {
+    document.getElementById('newTrackDate').value = new Date().toISOString().slice(0, 10);
+    document.getElementById('admReceiver').value = siteData.receiver;
+    document.getElementById('admPhone').value = siteData.phone;
+    document.getElementById('admRegion').value = siteData.region;
+    document.getElementById('admDetail').value = siteData.detail;
+    document.getElementById('admTjAddr').value = siteData.tjAddress;
+    document.getElementById('admWa').value = siteData.whatsapp;
+    document.getElementById('admTg').value = siteData.telegram;
+    document.getElementById('admIg').value = siteData.instagram;
+
+    document.getElementById('admGuideText').value = siteData.guideText;
+    document.getElementById('admGuideLink').value = siteData.guideLink;
+    document.getElementById('admBannedText').value = siteData.bannedText;
+
+    document.getElementById('admKgRate').value = siteData.kgRate;
+    document.getElementById('admCubeRate').value = siteData.cubeRate;
+    document.getElementById('admAutoDays').value = siteData.autoDays;
+    document.getElementById('admAirDays').value = siteData.airDays;
+
+    renderAdminTrackEditor();
+    renderAdminExtraGuides();
+    renderAdminAppsList();
+  }
+
+  function renderAdminTrackEditor() {
+    document.getElementById('admTrackCount').textContent = siteData.tracks.length;
+    var container = document.getElementById('adminTrackEditorList');
+    if (!siteData.tracks.length) {
+      container.innerHTML = '<div style="text-align:center; color:var(--muted); padding:10px; font-size:12px;">Рӯйхат холӣ аст</div>';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < siteData.tracks.length; i++) {
+      var t = siteData.tracks[i];
+      html += '<div class="adm-item-row">' +
+        '<div style="display:flex; gap:5px; margin-bottom:5px;">' +
+          '<input type="text" value="' + esc(t.code) + '" onchange="editTrackField(' + i + ', \'code\', this.value)" style="padding:6px 8px; font-size:12px; font-family:monospace; font-weight:700;" title="Тағйири рақами трек-код">' +
+          '<input type="date" value="' + esc(t.date) + '" onchange="editTrackField(' + i + ', \'date\', this.value)" style="padding:6px; font-size:11px; width:132px;" title="Тағйири таърихи рӯз">' +
+        '</div>' +
+        '<div style="display:flex; gap:5px; align-items:center;">' +
+          '<select onchange="editTrackField(' + i + ', \'status\', this.value)" style="padding:6px; font-size:11px; flex:1;">' +
+            '<option value="Дар анбори Иву" ' + (t.status === 'Дар анбори Иву' ? 'selected' : '') + '>🇨🇳 Дар анбори Иву</option>' +
+            '<option value="Дар роҳ" ' + (t.status === 'Дар роҳ' ? 'selected' : '') + '>🚚 Дар роҳ</option>' +
+            '<option value="Ба Ҳамадонӣ расид" ' + (t.status === 'Ба Ҳамадонӣ расид' ? 'selected' : '') + '>🇹🇯 Ба Ҳамадонӣ расид</option>' +
+          '</select>' +
+          '<button type="button" class="btn btn-xs btn-danger" onclick="deleteSingleTrack(' + i + ')">🗑 Нест</button>' +
+        '</div>' +
+      '</div>';
+    }
+    container.innerHTML = html;
+  }
+
+  function editTrackField(idx, field, val) {
+    if (!siteData.tracks[idx]) return;
+    siteData.tracks[idx][field] = val.trim();
+    saveSiteData();
+    renderTracks();
+    showToast('✅ Трек-код навсозӣ шуд!');
+  }
+
+  function deleteSingleTrack(idx) {
+    siteData.tracks.splice(idx, 1);
+    saveSiteData();
+    renderTracks();
+    renderAdminTrackEditor();
+    showToast('🗑 Нест карда шуд');
+  }
+
+  function addTracks() {
+    var raw = document.getElementById('bulkTracks').value.trim();
+    var status = document.getElementById('newStatus').value;
+    var chosenDate = document.getElementById('newTrackDate').value || new Date().toISOString().slice(0, 10);
+    if (!raw) return;
+    var lines = raw.split(/\r?\n/).map(function(s) { return s.trim(); }).filter(Boolean);
+    for (var i = lines.length - 1; i >= 0; i--) {
+      siteData.tracks.unshift({ code: lines[i], date: chosenDate, status: status });
+    }
+    saveSiteData();
+    renderTracks();
+    renderAdminTrackEditor();
+    document.getElementById('bulkTracks').value = '';
+    showToast('✅ ' + lines.length + ' трек-код бо санаи ' + chosenDate + ' илова шуд!');
+  }
+
+  function clearAllTracks() {
+    if (confirm('Ҳамаи трек-кодҳо пок шаванд?')) {
+      siteData.tracks = [];
+      saveSiteData();
+      renderTracks();
+      renderAdminTrackEditor();
+      showToast('🗑 Ҳамаи рӯйхат пок шуд');
+    }
+  }
+
+  function saveAddressSettings() {
+    siteData.receiver = document.getElementById('admReceiver').value.trim();
+    siteData.phone = document.getElementById('admPhone').value.trim();
+    siteData.region = document.getElementById('admRegion').value.trim();
+    siteData.detail = document.getElementById('admDetail').value.trim();
+    siteData.tjAddress = document.getElementById('admTjAddr').value.trim();
+    siteData.whatsapp = document.getElementById('admWa').value.trim().replace(/^\+/, '');
+    siteData.telegram = document.getElementById('admTg').value.trim();
+    siteData.instagram = document.getElementById('admIg').value.trim();
+    saveSiteData();
+    applySiteContent();
+    showToast('✅ Суроғаҳо ва рақамҳо захира шуданд!');
+  }
+
+  function saveGuideSettings() {
+    siteData.guideText = document.getElementById('admGuideText').value.trim();
+    siteData.guideLink = document.getElementById('admGuideLink').value.trim();
+    siteData.bannedText = document.getElementById('admBannedText').value;
+    saveSiteData();
+    applySiteContent();
+    showToast('✅ Дастурамал захира шуд!');
+  }
+
+  function addExtraGuide() {
+    var title = document.getElementById('newGuideTitle').value.trim();
+    var url = document.getElementById('newGuideUrl').value.trim();
+    if (!title || !url) return;
+    siteData.extraGuides.unshift({ title: title, url: url });
+    saveSiteData();
+    applySiteContent();
+    renderAdminExtraGuides();
+    document.getElementById('newGuideTitle').value = '';
+    document.getElementById('newGuideUrl').value = '';
+    showToast('✅ Дарси нав илова шуд!');
+  }
+
+  function deleteExtraGuide(idx) {
+    siteData.extraGuides.splice(idx, 1);
+    saveSiteData();
+    applySiteContent();
+    renderAdminExtraGuides();
+  }
+
+  function renderAdminExtraGuides() {
+    var html = '';
+    for (var i = 0; i < siteData.extraGuides.length; i++) {
+      html += '<div class="adm-item-row" style="display:flex; justify-content:space-between; align-items:center;">' +
+        '<span>' + esc(siteData.extraGuides[i].title) + '</span>' +
+        '<button type="button" class="btn btn-xs btn-danger" onclick="deleteExtraGuide(' + i + ')">✕</button>' +
+      '</div>';
+    }
+    document.getElementById('admExtraGuidesList').innerHTML = html;
+  }
+
+  function savePricingSettings() {
+    siteData.kgRate = parseFloat(document.getElementById('admKgRate').value) || 28;
+    siteData.cubeRate = parseFloat(document.getElementById('admCubeRate').value) || 2600;
+    siteData.autoDays = document.getElementById('admAutoDays').value.trim() || '18–25 рӯз';
+    siteData.airDays = document.getElementById('admAirDays').value.trim() || '3–5 рӯз';
+    saveSiteData();
+    applySiteContent();
+    showToast('✅ Нархнома навсозӣ шуд!');
+  }
+
+  function addAppItem() {
+    var badge = document.getElementById('newAppBadge').value.trim() || 'APP';
+    var name = document.getElementById('newAppName').value.trim();
+    var desc = document.getElementById('newAppDesc').value.trim();
+    var url = document.getElementById('newAppUrl').value.trim();
+    if (!name || !url) return;
+    siteData.apps.push({ badge: badge, color: '#2563eb', name: name, desc: desc, url: url });
+    saveSiteData();
+    applySiteContent();
+    renderAdminAppsList();
+    document.getElementById('newAppBadge').value = '';
+    document.getElementById('newAppName').value = '';
+    document.getElementById('newAppDesc').value = '';
+    document.getElementById('newAppUrl').value = '';
+    showToast('✅ Барнома илова шуд!');
+  }
+
+  function deleteAppItem(idx) {
+    siteData.apps.splice(idx, 1);
+    saveSiteData();
+    applySiteContent();
+    renderAdminAppsList();
+  }
+
+  function renderAdminAppsList() {
+    var html = '';
+    for (var i = 0; i < siteData.apps.length; i++) {
+      html += '<div class="adm-item-row" style="display:flex; justify-content:space-between; align-items:center;">' +
+        '<b>' + esc(siteData.apps[i].name) + '</b>' +
+        '<button type="button" class="btn btn-xs btn-danger" onclick="deleteAppItem(' + i + ')">🗑</button>' +
+      '</div>';
+    }
+    document.getElementById('admAppsList').innerHTML = html;
+  }
+
+  applySiteContent();
+  renderTracks();
+  pullDataFromCloud();
+</script>
+</body>
+</html>
