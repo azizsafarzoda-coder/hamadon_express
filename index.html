@@ -277,7 +277,6 @@
         <p>Интиқоли боэътимод аз Чин 🇨🇳 ➔ Ноҳияи Ҳамадонӣ 🇹🇯</p>
       </div>
     </div>
-    <!-- Тугмаи Админ барои муштариёни оддӣ ПИНҲОН аст; танҳо бо 5 бор пахш кардани логотипи HE ё ?admin=1 мебарояд -->
     <button class="admin-btn" id="adminHeaderBtn" type="button" onclick="openAdmin()">🔒 Админ</button>
   </div>
   <div class="trust-strip">
@@ -711,10 +710,10 @@
 </div>
 
 <script>
-  const STORAGE_KEY = 'hmd_express_full_v6';
-  const CLOUD_CONFIG_KEY = 'hmd_cloud_sync_v1';
+  var STORAGE_KEY = 'hmd_express_full_v6';
+  var CLOUD_CONFIG_KEY = 'hmd_cloud_sync_v1';
 
-  const defaultData = {
+  var defaultData = {
     brandName: 'hamadon_express',
     serviceArea: 'Ноҳияи Ҳамадонӣ',
     adminPass: '1234',
@@ -733,10 +732,7 @@
     instagram: 'https://instagram.com/HAMADON_EXPRESS',
     guideText: 'Мо ба мизоҷони худ тарзи фармоиш додан аз Pinduoduo, 1688, Taobao ва Poizon-ро бе миёнарав ва ройгон меомӯзонем!',
     guideLink: 'https://t.me/HAMADONCARGO',
-    bannedText: '❌ Батареяҳои калон ва PowerBank-ҳои беиҷозат
-❌ Моеъҳои оташгиранда, атрҳои спиртдор ва баллонҳои газ
-❌ Доруворӣ, моддаҳои кимиёвӣ ва ашёи тезу бурранда
-❌ Молҳои шишагии бе бастабандии мустаҳкам (бе маслиҳати пешакӣ)',
+    bannedText: '❌ Батареяҳои калон ва PowerBank-ҳои беиҷозат\n❌ Моеъҳои оташгиранда, атрҳои спиртдор ва баллонҳои газ\n❌ Доруворӣ, моддаҳои кимиёвӣ ва ашёи тезу бурранда\n❌ Молҳои шишагии бе бастабандии мустаҳкам (бе маслиҳати пешакӣ)',
     extraGuides: [],
     apps: [
       { badge: 'PDD', color: '#e11d48', name: 'Pinduoduo (拼多多)', desc: 'Харидҳои арзон ва чакана', url: 'https://mobile.yangkeduo.com/' },
@@ -753,15 +749,15 @@
     ]
   };
 
-  let siteData = loadSiteData();
-  let currentStatusFilter = 'ALL';
-  let adminUnlocked = false;
-  let secretTapCount = 0;
-  let secretTapTimer = null;
+  var siteData = loadSiteData();
+  var currentStatusFilter = 'ALL';
+  var adminUnlocked = false;
+  var secretTapCount = 0;
+  var secretTapTimer = null;
 
   function getCloudConfig() {
     try {
-      const saved = JSON.parse(localStorage.getItem(CLOUD_CONFIG_KEY));
+      var saved = JSON.parse(localStorage.getItem(CLOUD_CONFIG_KEY));
       if (saved && saved.binId) return saved;
     } catch (e) {}
     return { binId: '6b0bbf239ae09061bb8790f3', apiKey: '$2a$10$mG/BVKuOjgmn.aGFKL/WAeE8eKAH95d4u5mhOv.UQRPqzHt7EZ8cC' };
@@ -769,7 +765,7 @@
 
   function loadSiteData() {
     try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      var saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
       if (saved && typeof saved === 'object') {
         return Object.assign({}, defaultData, saved);
       }
@@ -785,9 +781,9 @@
   }
 
   function pushDataToCloud() {
-    const cfg = getCloudConfig();
+    var cfg = getCloudConfig();
     if (!cfg.binId) return;
-    const headers = { 'Content-Type': 'application/json' };
+    var headers = { 'Content-Type': 'application/json' };
     if (cfg.apiKey) headers['X-Master-Key'] = cfg.apiKey;
     fetch('https://api.jsonbin.io/v3/b/' + encodeURIComponent(cfg.binId), {
       method: 'PUT',
@@ -799,16 +795,16 @@
   }
 
   function pullDataFromCloud() {
-    const cfg = getCloudConfig();
+    var cfg = getCloudConfig();
     if (!cfg.binId) return;
-    const headers = {};
+    var headers = {};
     if (cfg.apiKey) headers['X-Master-Key'] = cfg.apiKey;
     fetch('https://api.jsonbin.io/v3/b/' + encodeURIComponent(cfg.binId) + '/latest', {
       headers: headers
     }).then(function(res) {
       return res.json();
     }).then(function(json) {
-      const remote = json && json.record ? json.record : json;
+      var remote = json && json.record ? json.record : json;
       if (remote && typeof remote === 'object' && Array.isArray(remote.tracks)) {
         siteData = Object.assign({}, defaultData, remote);
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData)); } catch (e) {}
@@ -898,10 +894,7 @@
   }
 
   function copyFullAddress() {
-    var full = siteData.receiver + "
-" + siteData.phone + "
-" + siteData.region + "
-" + getResolvedDetail();
+    var full = siteData.receiver + "\n" + siteData.phone + "\n" + siteData.region + "\n" + getResolvedDetail();
     copyText(full);
   }
 
@@ -932,8 +925,7 @@
 
     document.getElementById('dispGuideText').textContent = siteData.guideText;
     document.getElementById('dispGuideTgLink').href = siteData.guideLink;
-    document.getElementById('dispBannedText').innerHTML = esc(siteData.bannedText).replace(/
-/g, '<br>');
+    document.getElementById('dispBannedText').innerHTML = esc(siteData.bannedText).replace(/\n/g, '<br>');
 
     var extraHtml = '';
     for (var g = 0; g < siteData.extraGuides.length; g++) {
@@ -1195,8 +1187,7 @@
     var status = document.getElementById('newStatus').value;
     var chosenDate = document.getElementById('newTrackDate').value || new Date().toISOString().slice(0, 10);
     if (!raw) return;
-    var lines = raw.split(/?
-/).map(function(s) { return s.trim(); }).filter(Boolean);
+    var lines = raw.split(/\r?\n/).map(function(s) { return s.trim(); }).filter(Boolean);
     for (var i = lines.length - 1; i >= 0; i--) {
       siteData.tracks.unshift({ code: lines[i], date: chosenDate, status: status });
     }
