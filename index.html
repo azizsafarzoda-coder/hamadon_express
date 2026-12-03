@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b1120">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>HAMADONI EXPRESS — Каргои Байналмилалӣ</title>
+<title>hamadon_express — Каргои Байналмилалӣ</title>
 <style>
   :root {
     --primary: #2563eb;
@@ -57,6 +57,19 @@
   .trust-item b { display: block; font-size: 13px; color: #38bdf8; }
   .trust-item span { font-size: 10px; color: #e2e8f0; }
 
+  /* Region Banner */
+  .region-pill {
+    margin-top: 10px;
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    color: #a7f3d0;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 7px 10px;
+    border-radius: 10px;
+    text-align: center;
+  }
+
   /* Container */
   .container { max-width: 540px; margin: 0 auto; padding: 14px; }
   .section { display: none; }
@@ -85,7 +98,7 @@
   .btn-success { background: linear-gradient(135deg, #10b981, #059669); }
   .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
   .btn-danger { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
-  .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 9px; }
+  .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 9px; white-space: nowrap; }
   .btn-xs { padding: 5px 8px; font-size: 11px; border-radius: 7px; }
   .btn-block { width: 100%; }
 
@@ -141,8 +154,16 @@
     border: 1px solid var(--border); margin-bottom: 9px; gap: 8px;
   }
   .addr-label { font-size: 11px; color: var(--muted); font-weight: 600; }
-  .addr-val { font-size: 14px; font-weight: 700; color: #0f172a; word-break: break-all; margin-top: 2px; }
-  .highlight-aziz { background: #fef08a; color: #854d0e; padding: 1px 6px; border-radius: 5px; font-weight: 800; }
+  .addr-val { font-size: 14px; font-weight: 700; color: #0f172a; word-break: break-word; margin-top: 2px; }
+  .highlight-hamadon { background: #fef08a; color: #854d0e; padding: 1px 6px; border-radius: 5px; font-weight: 800; }
+
+  .client-fill-box {
+    background: #eff6ff; border: 1.5px dashed #3b82f6; border-radius: 12px;
+    padding: 11px; margin-bottom: 11px;
+  }
+  .client-fill-box label {
+    display: block; font-size: 12px; font-weight: 800; color: #1e40af; margin-bottom: 6px;
+  }
 
   /* Visual Pinduoduo Mockup */
   .pdd-mock {
@@ -152,7 +173,7 @@
   .pdd-top { background: #f0fdf4; color: #15803d; padding: 10px; font-size: 13px; font-weight: 700; text-align: center; border-bottom: 1px solid #dcfce7; }
   .pdd-row { display: flex; padding: 11px 12px; border-bottom: 1px solid #f1f5f9; font-size: 13px; align-items: center; }
   .pdd-key { width: 82px; color: #64748b; font-weight: 600; flex-shrink: 0; }
-  .pdd-v { font-weight: 700; color: #0f172a; flex: 1; }
+  .pdd-v { font-weight: 700; color: #0f172a; flex: 1; word-break: break-word; }
   .arrow-tag {
     display: inline-block; background: #ef4444; color: #fff; font-size: 11px;
     font-weight: 700; padding: 2px 7px; border-radius: 6px; margin-left: 6px;
@@ -237,6 +258,10 @@
     background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
     padding: 9px; margin-bottom: 7px; font-size: 12px;
   }
+  .profit-card {
+    background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px;
+    padding: 10px 12px; margin-bottom: 10px; font-size: 12px; color: #166534;
+  }
 </style>
 </head>
 <body>
@@ -245,20 +270,23 @@
 
 <header class="header">
   <div class="header-top">
-    <div class="brand" onclick="handleSecretLogoTap()" title="HAMADONI EXPRESS">
+    <div class="brand" onclick="handleSecretLogoTap()" title="hamadon_express">
       <div class="logo-badge">HE</div>
       <div>
-        <h1>hamadon_express</h1>
-        <p>Интиқоли боэътимод аз Чин 🇨🇳 ➔ 🇹🇯</p>
+        <h1 id="topBrandTitle">hamadon_express</h1>
+        <p>Интиқоли боэътимод аз Чин 🇨🇳 ➔ Ноҳияи Ҳамадонӣ 🇹🇯</p>
       </div>
     </div>
     <!-- Тугмаи Админ барои муштариёни оддӣ ПИНҲОН аст; танҳо бо 5 бор пахш кардани логотипи HE ё ?admin=1 мебарояд -->
     <button class="admin-btn" id="adminHeaderBtn" type="button" onclick="openAdmin()">🔒 Админ</button>
   </div>
   <div class="trust-strip">
-    <div class="trust-item"><b id="topAutoDays">18–25 рӯз</b><span>Авто-карго</span></div>
-    <div class="trust-item"><b id="topAirDays">3–5 рӯз</b><span>Авиа-экспресс</span></div>
-    <div class="trust-item"><b id="topKgRate">28 сом/кг</b><span>Нархи дастрас</span></div>
+    <div class="trust-item"><b id="topAutoDays">18–25 рӯз</b><span>Мӯҳлати расидан</span></div>
+    <div class="trust-item"><b id="topKgRate">27 сом/кг</b><span>Бе пули упаковка</span></div>
+    <div class="trust-item"><b id="topServiceArea">Ҳамадонӣ</b><span>Бозори Марказӣ</span></div>
+  </div>
+  <div class="region-pill" id="topNoticePill">
+    ✅ Хизматрасонӣ танҳо дар Ноҳияи Ҳамадонӣ • Бе пули иловагии упаковка ва каропка!
   </div>
 </header>
 
@@ -288,7 +316,7 @@
       </div>
       <div id="trackList"></div>
       <p style="font-size:11px; color:var(--muted); text-align:center; margin-top:8px;">
-        ⚖️ Вазни дақиқи бор пас аз расидан ба анбори Ҳамадонӣ баркашида мешавад.
+        ⚖️ Вазни дақиқи бор пас аз расидан ба анбори Ноҳияи Ҳамадонӣ баркашида мешавад (бе пули упаковка ва каропка).
       </p>
     </div>
   </section>
@@ -298,13 +326,18 @@
     <div class="card">
       <div class="card-title">🇨🇳 Суроғаи анбори мо дар Чин (Иву)</div>
       <p style="font-size:12px; color:#b91c1c; font-weight:700; margin-bottom:10px; background:#fef2f2; padding:8px 10px; border-radius:9px;">
-        ⚠️ Муҳим: Дар ду ҷой калимаи <b>AZIZ</b> бошад, то боратон бетаъхир ба номи шумо сабт шавад!
+        ⚠️ Муҳим: Дар ду ҷой калимаи <b>HAMADON</b> бошад ва дар дохили қавси <b>( ном ва тилфон )</b> ному рақами телефони худро нависед!
       </p>
+
+      <div class="client-fill-box">
+        <label>✍️ Ном ва рақами телефони худро нависед (барои пур кардани қавс):</label>
+        <input type="text" id="clientCustomInput" placeholder="Масалан: Азиз 900123456" oninput="updateAddressDisplay()">
+      </div>
 
       <div class="addr-row">
         <div>
-          <div class="addr-label">收货人 (Номи гиранда)</div>
-          <div class="addr-val"><span class="highlight-aziz" id="dispReceiver">AZIZ</span></div>
+          <div class="addr-label">收货人 (Номи гиранда — ҳатман HAMADON)</div>
+          <div class="addr-val"><span class="highlight-hamadon" id="dispReceiver">HAMADON</span></div>
         </div>
         <button class="btn btn-sm" type="button" onclick="copyText(siteData.receiver)">Нусха</button>
       </div>
@@ -312,7 +345,7 @@
       <div class="addr-row">
         <div>
           <div class="addr-label">手机号 (Рақами телефон)</div>
-          <div class="addr-val" id="dispPhone">18258983190</div>
+          <div class="addr-val" id="dispPhone">15650787387</div>
         </div>
         <button class="btn btn-sm" type="button" onclick="copyText(siteData.phone)">Нусха</button>
       </div>
@@ -327,10 +360,10 @@
 
       <div class="addr-row">
         <div>
-          <div class="addr-label">详细地址 (Суроғаи пурра — ном ва рақами худро нависед)</div>
-          <div class="addr-val" id="dispDetail">福田街道 湖塘通福5区21栋3单元123仓库 <span class="highlight-aziz">aziz</span>(ном ва тилфон)</div>
+          <div class="addr-label">详细地址 (Суроғаи пурра — hamadon ва ному телефон)</div>
+          <div class="addr-val" id="dispDetail">陶界岭小区 26栋一单元一楼 仓库 <span class="highlight-hamadon">hamadon</span> ( ном ва тилфон )</div>
         </div>
-        <button class="btn btn-sm" type="button" onclick="copyText(siteData.detail)">Нусха</button>
+        <button class="btn btn-sm" type="button" onclick="copyText(getResolvedDetail())">Нусха</button>
       </div>
 
       <button class="btn btn-success btn-block" type="button" style="margin-top:6px;" onclick="copyFullAddress()">
@@ -342,8 +375,8 @@
       <div class="card-title">🇹🇯 Суроғаи қабули бор дар Тоҷикистон</div>
       <div class="addr-row">
         <div>
-          <div class="addr-label">Нуқтаи супоридани борҳо</div>
-          <div class="addr-val" id="dispTjAddress">Ноҳияи Ҳамадонӣ, Бозори Марказӣ, назди столовои апаи Арафа</div>
+          <div class="addr-label">Нуқтаи супоридани борҳо (танҳо дар Ноҳияи Ҳамадонӣ)</div>
+          <div class="addr-val" id="dispTjAddress">Ноҳияи Ҳамадонӣ, Бозори Марказӣ</div>
         </div>
       </div>
       <div style="display:flex; gap:8px; margin-top:8px;">
@@ -358,18 +391,18 @@
     <div class="card">
       <div class="card-title">📸 Намунаи пур кардани адрес (Pinduoduo / 1688)</div>
       <p style="font-size:12px; color:var(--muted); line-height:1.5;">
-        Суроғаро айнан мисли ин намуна пур кунед ва дар охираш ному рақами телефони Тоҷикистонии худро нависед:
+        Суроғаро айнан мисли ин намуна пур кунед ва ба ҷойи <b>( ном ва тилфон )</b> ному рақами телефони Тоҷикистонии худро нависед:
       </p>
 
       <div class="pdd-mock">
         <div class="pdd-top">✅ 识别到收货信息，可直接修改</div>
         <div class="pdd-row">
           <div class="pdd-key">收货人</div>
-          <div class="pdd-v"><span class="highlight-aziz" id="mockReceiver">AZIZ</span> <span class="arrow-tag">⬅️ Ҷойи 1-ум</span></div>
+          <div class="pdd-v"><span class="highlight-hamadon" id="mockReceiver">HAMADON</span> <span class="arrow-tag">⬅️ Ҷойи 1-ум</span></div>
         </div>
         <div class="pdd-row">
           <div class="pdd-key">手机号</div>
-          <div class="pdd-v" id="mockPhone">18258983190</div>
+          <div class="pdd-v" id="mockPhone">15650787387</div>
         </div>
         <div class="pdd-row">
           <div class="pdd-key">地区</div>
@@ -378,7 +411,7 @@
         <div class="pdd-row">
           <div class="pdd-key">详细地址</div>
           <div class="pdd-v">
-            <span id="mockDetail">福田街道 湖塘通福5区21栋3单元123仓库 aziz(ном ва тилфон)</span>
+            <span id="mockDetail">陶界岭小区 26栋一单元一楼 仓库 hamadon ( ном ва тилфон )</span>
             <div style="margin-top:4px;"><span class="arrow-tag" style="margin-left:0;">⬆️ Ҷойи 2-юм (Ном ва рақами худро нависед)</span></div>
           </div>
         </div>
@@ -413,26 +446,26 @@
     <div class="card">
       <div class="card-title">⚖️ Калкулятори вазн ва нарх</div>
       <div class="rule-box">
-        <b>📌 Қоидаи ҳисоби вазн (қадами 500г):</b><br>
-        • Аз <b>1г то 499г</b> ➔ <b>500г (0.5 кг)</b> ҳисоб мешавад.<br>
-        • Аз <b>501г то 999г</b> ➔ <b>1000г (1.0 кг)</b> ҳисоб мешавад.<br>
-        • Ҳамин тавр барои ҳар 500 грамм (масалан: 1.2 кг ➔ 1.5 кг).
+        <b>📌 Шартҳои асосии hamadon_express:</b><br>
+        • Нарх то <b>Ноҳияи Ҳамадонӣ</b>: <b><span id="ruleKgRate">27</span> сомонӣ / кг</b>.<br>
+        • <b>Бе пули иловагии упаковка ва бе пули каропка</b> (0 сомонӣ).<br>
+        • Мӯҳлати расондан: <b><span id="ruleDeliveryDays">18–25 рӯз</span></b>.
       </div>
 
       <label style="font-size:12px; font-weight:700; color:var(--muted);">Вазни борро бо ГРАММ ворид кунед:</label>
       <div class="input-group" style="margin-top:4px;">
-        <input type="number" id="weightGrams" placeholder="Масалан: 350 ё 1200" oninput="calcWeight()">
+        <input type="number" id="weightGrams" placeholder="Масалан: 500 ё 1200" oninput="calcWeight()">
       </div>
 
       <label style="font-size:12px; font-weight:700; color:var(--muted);">Нархи 1 кг (Сомонӣ):</label>
       <div class="input-group" style="margin-top:4px;">
-        <input type="number" id="rateSomoni" value="28" oninput="calcWeight()">
+        <input type="number" id="rateSomoni" value="27" readonly style="background:#eef2ff; font-weight:700; color:#1e40af;">
       </div>
 
       <div class="result-box">
-        <div style="font-size:12px; color:#94a3b8;">Вазни ҳисобшаванда: <b id="billedWeightText" style="color:#fff;">0 кг</b></div>
+        <div style="font-size:12px; color:#94a3b8;">Вазни бор: <b id="billedWeightText" style="color:#fff;">0 кг</b></div>
         <div class="result-price" id="totalSomoniText">0.00 сомонӣ</div>
-        <div style="font-size:11px; color:#cbd5e1;" id="ruleExplainText">Вазнро ворид кунед</div>
+        <div style="font-size:11px; color:#cbd5e1;" id="ruleExplainText">Вазнро ворид кунед (бе пули упаковка ва каропка)</div>
       </div>
     </div>
 
@@ -465,13 +498,13 @@
     <div class="card">
       <div class="card-title">📲 Барномаҳо барои харид аз Чин</div>
       <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
-        Барномаҳои расмиро зеркашӣ кунед ва бо суроғаи мо фармоиш диҳед:
+        Барномаҳои расмиро зеркашӣ кунед ва бо суроғаи <b>HAMADON</b> фармоиш диҳед:
       </p>
       <div id="appsContainer"></div>
     </div>
 
     <div class="card">
-      <div class="card-title">📱 Насби HAMADONI EXPRESS ба экран</div>
+      <div class="card-title">📱 Насби hamadon_express ба экран</div>
       <p style="font-size:12px; color:#334155; line-height:1.6;">
         Барои он ки ин саҳифа мисли барнома дар экрани телефонатон бошад:<br>
         • <b>Дар iPhone (Safari):</b> Тугмаи <b>«Поделиться» (⬆️)</b> ➔ <b>«На экран Домой»</b>.<br>
@@ -530,7 +563,7 @@
     <div id="adminLoginBox">
       <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">Рамзи махфии Админро ворид кунед:</p>
       <div class="input-group">
-        <input type="password" id="adminPassInput" placeholder="Рамз...">
+        <input type="password" id="adminPassInput" placeholder="Рамз..." onkeyup="if(event.key==='Enter') checkAdminPass()">
         <button class="btn" type="button" onclick="checkAdminPass()">Вуруд</button>
       </div>
     </div>
@@ -544,7 +577,7 @@
         <button type="button" class="adm-tab" onclick="switchAdminTab('adm-apps', this)">📲 Барнома</button>
       </div>
 
-      <!-- 1. ТРЕК-КОДҲО (Илова + Тағйири рақам, сана ва марҳила) -->
+      <!-- 1. ТРЕК-КОДҲО -->
       <div id="adm-tracks" class="adm-sec active">
         <label class="adm-label">Санаи партия (Таърихи рӯз):</label>
         <input type="date" id="newTrackDate">
@@ -581,11 +614,14 @@
         <label class="adm-label">地区 (Вилоят ва шаҳр):</label>
         <input type="text" id="admRegion">
 
-        <label class="adm-label">详细地址 (Суроғаи пурраи анбори Чин):</label>
+        <label class="adm-label">详细地址 (Суроғаи пурра — ҷойи ному телефони муштарӣ бо {CLIENT}):</label>
         <textarea id="admDetail" rows="2"></textarea>
 
-        <label class="adm-label">🇹🇯 Суроғаи қабули бор дар Ҳамадонӣ:</label>
+        <label class="adm-label">🇹🇯 Суроғаи қабули бор дар Ноҳияи Ҳамадонӣ:</label>
         <input type="text" id="admTjAddr">
+
+        <label class="adm-label">Линки Google Maps:</label>
+        <input type="text" id="admMapLink">
 
         <label class="adm-label">Рақами WhatsApp (бе +):</label>
         <input type="text" id="admWa">
@@ -621,21 +657,34 @@
         </div>
       </div>
 
-      <!-- 4. НАРХНОМА ВА КАЛКУЛЯТОР -->
+      <!-- 4. НАРХНОМА, ФОИДА ВА ТАНЗИМОТИ УМУМӢ -->
       <div id="adm-calc" class="adm-sec">
-        <label class="adm-label">Нархи 1 кг Авто-карго (Сомонӣ):</label>
-        <input type="number" id="admKgRate" step="0.5">
+        <div class="profit-card" id="admProfitSummary">
+          💰 Нархи муштарӣ: <b>27 сом/кг</b> | Харҷи карго: <b>18 сом/кг</b> | Фоидаи соф: <b>+9 сом/кг</b> (Бе пули упаковка ва каропка)
+        </div>
+
+        <label class="adm-label">Номи ширкат дар саҳифа:</label>
+        <input type="text" id="admBrandName">
+
+        <label class="adm-label">Минтақаи хизматрасонӣ:</label>
+        <input type="text" id="admServiceArea">
+
+        <label class="adm-label">Нархи 1 кг барои муштариён (Сомонӣ):</label>
+        <input type="number" id="admKgRate" step="0.5" oninput="updateAdminProfitHint()">
+
+        <label class="adm-label">Нархи 1 кг харҷи карго барои Шумо (Сомонӣ):</label>
+        <input type="number" id="admCostRate" step="0.5" oninput="updateAdminProfitHint()">
 
         <label class="adm-label">Нархи 1 Куб / м³ (Сомонӣ):</label>
         <input type="number" id="admCubeRate" step="10">
 
-        <label class="adm-label">Мӯҳлати Авто-карго (дар болои саҳифа):</label>
+        <label class="adm-label">Мӯҳлати расондан (дар болои саҳифа):</label>
         <input type="text" id="admAutoDays">
 
-        <label class="adm-label">Мӯҳлати Авиа-экспресс (дар болои саҳифа):</label>
-        <input type="text" id="admAirDays">
+        <label class="adm-label">Рамзи махфии Админ (барои воридшавии оянда):</label>
+        <input type="text" id="admNewPass">
 
-        <button class="btn btn-block" type="button" style="margin-top:10px;" onclick="savePricingSettings()">💾 Захираи нархнома</button>
+        <button class="btn btn-block" type="button" style="margin-top:10px;" onclick="savePricingSettings()">💾 Захираи нархнома ва танзимот</button>
       </div>
 
       <!-- 5. БАРНОМАҲО -->
@@ -662,27 +711,32 @@
 </div>
 
 <script>
-  // Рамзи махфии Админ
-  const ADMIN_SECRET_CODE = '1234';
-  const STORAGE_KEY = 'hmd_express_full_v5';
+  const STORAGE_KEY = 'hmd_express_full_v6';
   const CLOUD_CONFIG_KEY = 'hmd_cloud_sync_v1';
 
   const defaultData = {
-    kgRate: 28,
+    brandName: 'hamadon_express',
+    serviceArea: 'Ноҳияи Ҳамадонӣ',
+    adminPass: '1234',
+    kgRate: 27,
+    costRate: 18,
     cubeRate: 2600,
     autoDays: '18–25 рӯз',
-    airDays: '3–5 рӯз',
-    receiver: 'AZIZ',
-    phone: '18258983190',
+    receiver: 'HAMADON',
+    phone: '15650787387',
     region: '浙江省 金华市 义乌市',
-    detail: '福田街道 湖塘通福5区21栋3单元123仓库 aziz(ном ва тилфон)',
-    tjAddress: 'Ноҳияи Ҳамадонӣ, Бозори Марказӣ, назди столовои апаи Арафа',
+    detail: '陶界岭小区 26栋一单元一楼 仓库 hamadon ( {CLIENT} )',
+    tjAddress: 'Ноҳияи Ҳамадонӣ, Бозори Марказӣ',
+    mapLink: 'https://maps.google.com/?q=Hamadoni+Tajikistan',
     whatsapp: '8618871475952',
     telegram: 'https://t.me/HAMADONCARGO',
     instagram: 'https://instagram.com/HAMADON_EXPRESS',
     guideText: 'Мо ба мизоҷони худ тарзи фармоиш додан аз Pinduoduo, 1688, Taobao ва Poizon-ро бе миёнарав ва ройгон меомӯзонем!',
     guideLink: 'https://t.me/HAMADONCARGO',
-    bannedText: '❌ Батареяҳои калон ва PowerBank-ҳои беиҷозат\n❌ Моеъҳои оташгиранда, атрҳои спиртдор ва баллонҳои газ\n❌ Доруворӣ, моддаҳои кимиёвӣ ва ашёи тезу бурранда\n❌ Молҳои шишагии бе бастабандии мустаҳкам (бе маслиҳати пешакӣ)',
+    bannedText: '❌ Батареяҳои калон ва PowerBank-ҳои беиҷозат
+❌ Моеъҳои оташгиранда, атрҳои спиртдор ва баллонҳои газ
+❌ Доруворӣ, моддаҳои кимиёвӣ ва ашёи тезу бурранда
+❌ Молҳои шишагии бе бастабандии мустаҳкам (бе маслиҳати пешакӣ)',
     extraGuides: [],
     apps: [
       { badge: 'PDD', color: '#e11d48', name: 'Pinduoduo (拼多多)', desc: 'Харидҳои арзон ва чакана', url: 'https://mobile.yangkeduo.com/' },
@@ -691,11 +745,11 @@
       { badge: '得物', color: '#0f172a', name: 'Poizon / Dewu (得物)', desc: 'Пойафзол ва брендҳои оригинал', url: 'https://www.dewu.com/' }
     ],
     tracks: [
-      { code: '777464049909990', date: '2026-11-28', status: 'Дар роҳ' },
-      { code: 'JT5513051999907', date: '2026-11-28', status: 'Дар анбори Иву' },
-      { code: 'JT5504677251973', date: '2026-11-28', status: 'Дар анбори Иву' },
-      { code: 'YT8878172052380', date: '2026-11-25', status: 'Дар роҳ' },
-      { code: '79113847396301', date: '2026-11-21', status: 'Ба Ҳамадонӣ расид' }
+      { code: '777464049909990', date: '2026-12-03', status: 'Дар роҳ' },
+      { code: 'JT5513051999907', date: '2026-12-03', status: 'Дар анбори Иву' },
+      { code: 'JT5504677251973', date: '2026-12-02', status: 'Дар анбори Иву' },
+      { code: 'YT8878172052380', date: '2026-11-30', status: 'Дар роҳ' },
+      { code: '79113847396301', date: '2026-11-28', status: 'Ба Ҳамадонӣ расид' }
     ]
   };
 
@@ -711,12 +765,6 @@
       if (saved && saved.binId) return saved;
     } catch (e) {}
     return { binId: '6b0bbf239ae09061bb8790f3', apiKey: '$2a$10$mG/BVKuOjgmn.aGFKL/WAeE8eKAH95d4u5mhOv.UQRPqzHt7EZ8cC' };
-  }
-
-  function saveCloudConfig(cfg) {
-    try {
-      localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify(cfg));
-    } catch (e) {}
   }
 
   function loadSiteData() {
@@ -831,33 +879,61 @@
     showToast('✅ Нусхабардорӣ шуд!');
   }
 
+  function getResolvedDetail() {
+    var inp = document.getElementById('clientCustomInput');
+    var custom = inp ? inp.value.trim() : '';
+    var fill = custom ? custom : 'ном ва тилфон';
+    var tpl = siteData.detail || '陶界岭小区 26栋一单元一楼 仓库 hamadon ( {CLIENT} )';
+    if (tpl.indexOf('{CLIENT}') !== -1) {
+      return tpl.replace('{CLIENT}', fill);
+    }
+    return tpl;
+  }
+
+  function updateAddressDisplay() {
+    var resolved = getResolvedDetail();
+    var html = esc(resolved).replace(/(hamadon)/gi, '<span class="highlight-hamadon">$1</span>');
+    document.getElementById('dispDetail').innerHTML = html;
+    document.getElementById('mockDetail').textContent = resolved;
+  }
+
   function copyFullAddress() {
-    var full = siteData.receiver + "\n" + siteData.phone + "\n" + siteData.region + "\n" + siteData.detail;
+    var full = siteData.receiver + "
+" + siteData.phone + "
+" + siteData.region + "
+" + getResolvedDetail();
     copyText(full);
   }
 
   function applySiteContent() {
+    document.getElementById('topBrandTitle').textContent = siteData.brandName || 'hamadon_express';
     document.getElementById('topAutoDays').textContent = siteData.autoDays;
-    document.getElementById('topAirDays').textContent = siteData.airDays;
     document.getElementById('topKgRate').textContent = siteData.kgRate + ' сом/кг';
+    document.getElementById('topServiceArea').textContent = 'Ҳамадонӣ';
+    document.getElementById('topNoticePill').textContent = '✅ Хизматрасонӣ танҳо дар ' + (siteData.serviceArea || 'Ноҳияи Ҳамадонӣ') + ' • Бе пули иловагии упаковка ва каропка!';
+
+    document.getElementById('ruleKgRate').textContent = siteData.kgRate;
+    document.getElementById('ruleDeliveryDays').textContent = siteData.autoDays;
     document.getElementById('rateSomoni').value = siteData.kgRate;
     document.getElementById('cubeRateBadge').textContent = '1 м³ = ' + siteData.cubeRate + ' сом';
 
     document.getElementById('dispReceiver').textContent = siteData.receiver;
     document.getElementById('dispPhone').textContent = siteData.phone;
     document.getElementById('dispRegion').textContent = siteData.region;
-    document.getElementById('dispDetail').innerHTML = esc(siteData.detail);
+    updateAddressDisplay();
+
     document.getElementById('dispTjAddress').textContent = siteData.tjAddress;
+    document.getElementById('dispMapLink').href = siteData.mapLink || 'https://maps.google.com/?q=Hamadoni+Tajikistan';
     document.getElementById('dispWaBtn').href = 'https://wa.me/' + siteData.whatsapp;
 
     document.getElementById('mockReceiver').textContent = siteData.receiver;
     document.getElementById('mockPhone').textContent = siteData.phone;
     document.getElementById('mockRegion').textContent = siteData.region;
-    document.getElementById('mockDetail').textContent = siteData.detail;
 
     document.getElementById('dispGuideText').textContent = siteData.guideText;
     document.getElementById('dispGuideTgLink').href = siteData.guideLink;
-    document.getElementById('dispBannedText').innerHTML = esc(siteData.bannedText).replace(/\n/g, '<br>');
+    document.getElementById('dispBannedText').innerHTML = esc(siteData.bannedText).replace(/
+/g, '<br>');
 
     var extraHtml = '';
     for (var g = 0; g < siteData.extraGuides.length; g++) {
@@ -960,20 +1036,19 @@
 
   function calcWeight() {
     var g = parseFloat(document.getElementById('weightGrams').value);
-    var rate = parseFloat(document.getElementById('rateSomoni').value) || siteData.kgRate;
+    var rate = parseFloat(siteData.kgRate) || 27;
     if (!g || g <= 0) {
       document.getElementById('billedWeightText').textContent = '0 кг';
       document.getElementById('totalSomoniText').textContent = '0.00 сомонӣ';
-      document.getElementById('ruleExplainText').textContent = 'Вазнро ворид кунед';
+      document.getElementById('ruleExplainText').textContent = 'Вазнро ворид кунед (бе пули упаковка ва каропка)';
       return;
     }
-    var billedGrams = Math.ceil(g / 500) * 500;
-    var billedKg = billedGrams / 1000;
-    var price = billedKg * rate;
+    var kg = g / 1000;
+    var price = kg * rate;
 
-    document.getElementById('billedWeightText').textContent = billedGrams + ' г (' + billedKg.toFixed(1) + ' кг)';
+    document.getElementById('billedWeightText').textContent = g + ' г (' + kg.toFixed(2) + ' кг)';
     document.getElementById('totalSomoniText').textContent = price.toFixed(2) + ' сомонӣ';
-    document.getElementById('ruleExplainText').textContent = 'Вазни воқеӣ: ' + g + 'г ➔ Мувофиқи қоида ' + billedGrams + 'г (' + billedKg + ' кг) ҳисоб шуд';
+    document.getElementById('ruleExplainText').textContent = 'Нарх: ' + kg.toFixed(2) + ' кг × ' + rate + ' сом = ' + price.toFixed(2) + ' сом (бе пули упаковка/каропка)';
   }
 
   function calcCube() {
@@ -1011,7 +1086,8 @@
   }
 
   function checkAdminPass() {
-    if (document.getElementById('adminPassInput').value.trim() === ADMIN_SECRET_CODE) {
+    var currentPass = siteData.adminPass || '1234';
+    if (document.getElementById('adminPassInput').value.trim() === currentPass) {
       adminUnlocked = true;
       document.getElementById('adminLoginBox').style.display = 'none';
       document.getElementById('adminPanelBox').style.display = 'block';
@@ -1032,6 +1108,14 @@
     if (btn) btn.classList.add('active');
   }
 
+  function updateAdminProfitHint() {
+    var cPrice = parseFloat(document.getElementById('admKgRate').value) || 27;
+    var kCost = parseFloat(document.getElementById('admCostRate').value) || 18;
+    var margin = (cPrice - kCost).toFixed(1);
+    document.getElementById('admProfitSummary').innerHTML =
+      '💰 Нархи муштарӣ: <b>' + cPrice + ' сом/кг</b> | Харҷи карго: <b>' + kCost + ' сом/кг</b> | Фоидаи соф: <b>+' + margin + ' сом/кг</b>';
+  }
+
   function populateAdminFields() {
     document.getElementById('newTrackDate').value = new Date().toISOString().slice(0, 10);
     document.getElementById('admReceiver').value = siteData.receiver;
@@ -1039,6 +1123,7 @@
     document.getElementById('admRegion').value = siteData.region;
     document.getElementById('admDetail').value = siteData.detail;
     document.getElementById('admTjAddr').value = siteData.tjAddress;
+    document.getElementById('admMapLink').value = siteData.mapLink || 'https://maps.google.com/?q=Hamadoni+Tajikistan';
     document.getElementById('admWa').value = siteData.whatsapp;
     document.getElementById('admTg').value = siteData.telegram;
     document.getElementById('admIg').value = siteData.instagram;
@@ -1047,10 +1132,14 @@
     document.getElementById('admGuideLink').value = siteData.guideLink;
     document.getElementById('admBannedText').value = siteData.bannedText;
 
+    document.getElementById('admBrandName').value = siteData.brandName || 'hamadon_express';
+    document.getElementById('admServiceArea').value = siteData.serviceArea || 'Ноҳияи Ҳамадонӣ';
     document.getElementById('admKgRate').value = siteData.kgRate;
+    document.getElementById('admCostRate').value = siteData.costRate || 18;
     document.getElementById('admCubeRate').value = siteData.cubeRate;
     document.getElementById('admAutoDays').value = siteData.autoDays;
-    document.getElementById('admAirDays').value = siteData.airDays;
+    document.getElementById('admNewPass').value = siteData.adminPass || '1234';
+    updateAdminProfitHint();
 
     renderAdminTrackEditor();
     renderAdminExtraGuides();
@@ -1069,11 +1158,11 @@
       var t = siteData.tracks[i];
       html += '<div class="adm-item-row">' +
         '<div style="display:flex; gap:5px; margin-bottom:5px;">' +
-          '<input type="text" value="' + esc(t.code) + '" onchange="editTrackField(' + i + ', \'code\', this.value)" style="padding:6px 8px; font-size:12px; font-family:monospace; font-weight:700;" title="Тағйири рақами трек-код">' +
-          '<input type="date" value="' + esc(t.date) + '" onchange="editTrackField(' + i + ', \'date\', this.value)" style="padding:6px; font-size:11px; width:132px;" title="Тағйири таърихи рӯз">' +
+          '<input type="text" value="' + esc(t.code) + '" onchange="editTrackField(' + i + ', 'code', this.value)" style="padding:6px 8px; font-size:12px; font-family:monospace; font-weight:700;" title="Тағйири рақами трек-код">' +
+          '<input type="date" value="' + esc(t.date) + '" onchange="editTrackField(' + i + ', 'date', this.value)" style="padding:6px; font-size:11px; width:132px;" title="Тағйири таърихи рӯз">' +
         '</div>' +
         '<div style="display:flex; gap:5px; align-items:center;">' +
-          '<select onchange="editTrackField(' + i + ', \'status\', this.value)" style="padding:6px; font-size:11px; flex:1;">' +
+          '<select onchange="editTrackField(' + i + ', 'status', this.value)" style="padding:6px; font-size:11px; flex:1;">' +
             '<option value="Дар анбори Иву" ' + (t.status === 'Дар анбори Иву' ? 'selected' : '') + '>🇨🇳 Дар анбори Иву</option>' +
             '<option value="Дар роҳ" ' + (t.status === 'Дар роҳ' ? 'selected' : '') + '>🚚 Дар роҳ</option>' +
             '<option value="Ба Ҳамадонӣ расид" ' + (t.status === 'Ба Ҳамадонӣ расид' ? 'selected' : '') + '>🇹🇯 Ба Ҳамадонӣ расид</option>' +
@@ -1106,7 +1195,8 @@
     var status = document.getElementById('newStatus').value;
     var chosenDate = document.getElementById('newTrackDate').value || new Date().toISOString().slice(0, 10);
     if (!raw) return;
-    var lines = raw.split(/\r?\n/).map(function(s) { return s.trim(); }).filter(Boolean);
+    var lines = raw.split(/?
+/).map(function(s) { return s.trim(); }).filter(Boolean);
     for (var i = lines.length - 1; i >= 0; i--) {
       siteData.tracks.unshift({ code: lines[i], date: chosenDate, status: status });
     }
@@ -1133,6 +1223,7 @@
     siteData.region = document.getElementById('admRegion').value.trim();
     siteData.detail = document.getElementById('admDetail').value.trim();
     siteData.tjAddress = document.getElementById('admTjAddr').value.trim();
+    siteData.mapLink = document.getElementById('admMapLink').value.trim();
     siteData.whatsapp = document.getElementById('admWa').value.trim().replace(/^\+/, '');
     siteData.telegram = document.getElementById('admTg').value.trim();
     siteData.instagram = document.getElementById('admIg').value.trim();
@@ -1182,13 +1273,17 @@
   }
 
   function savePricingSettings() {
-    siteData.kgRate = parseFloat(document.getElementById('admKgRate').value) || 28;
+    siteData.brandName = document.getElementById('admBrandName').value.trim() || 'hamadon_express';
+    siteData.serviceArea = document.getElementById('admServiceArea').value.trim() || 'Ноҳияи Ҳамадонӣ';
+    siteData.kgRate = parseFloat(document.getElementById('admKgRate').value) || 27;
+    siteData.costRate = parseFloat(document.getElementById('admCostRate').value) || 18;
     siteData.cubeRate = parseFloat(document.getElementById('admCubeRate').value) || 2600;
     siteData.autoDays = document.getElementById('admAutoDays').value.trim() || '18–25 рӯз';
-    siteData.airDays = document.getElementById('admAirDays').value.trim() || '3–5 рӯз';
+    var newPass = document.getElementById('admNewPass').value.trim();
+    if (newPass) siteData.adminPass = newPass;
     saveSiteData();
     applySiteContent();
-    showToast('✅ Нархнома навсозӣ шуд!');
+    showToast('✅ Нархнома ва танзимот навсозӣ шуданд!');
   }
 
   function addAppItem() {
