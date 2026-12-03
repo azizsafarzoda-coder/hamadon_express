@@ -1150,11 +1150,11 @@
       var t = siteData.tracks[i];
       html += '<div class="adm-item-row">' +
         '<div style="display:flex; gap:5px; margin-bottom:5px;">' +
-          '<input type="text" value="' + esc(t.code) + '" onchange="editTrackField(' + i + ', 'code', this.value)" style="padding:6px 8px; font-size:12px; font-family:monospace; font-weight:700;" title="Тағйири рақами трек-код">' +
-          '<input type="date" value="' + esc(t.date) + '" onchange="editTrackField(' + i + ', 'date', this.value)" style="padding:6px; font-size:11px; width:132px;" title="Тағйири таърихи рӯз">' +
+          '<input type="text" value="' + esc(t.code) + '" data-idx="' + i + '" data-field="code" onchange="handleTrackInput(this)" style="padding:6px 8px; font-size:12px; font-family:monospace; font-weight:700;" title="Тағйири рақами трек-код">' +
+          '<input type="date" value="' + esc(t.date) + '" data-idx="' + i + '" data-field="date" onchange="handleTrackInput(this)" style="padding:6px; font-size:11px; width:132px;" title="Тағйири таърихи рӯз">' +
         '</div>' +
         '<div style="display:flex; gap:5px; align-items:center;">' +
-          '<select onchange="editTrackField(' + i + ', 'status', this.value)" style="padding:6px; font-size:11px; flex:1;">' +
+          '<select data-idx="' + i + '" data-field="status" onchange="handleTrackInput(this)" style="padding:6px; font-size:11px; flex:1;">' +
             '<option value="Дар анбори Иву" ' + (t.status === 'Дар анбори Иву' ? 'selected' : '') + '>🇨🇳 Дар анбори Иву</option>' +
             '<option value="Дар роҳ" ' + (t.status === 'Дар роҳ' ? 'selected' : '') + '>🚚 Дар роҳ</option>' +
             '<option value="Ба Ҳамадонӣ расид" ' + (t.status === 'Ба Ҳамадонӣ расид' ? 'selected' : '') + '>🇹🇯 Ба Ҳамадонӣ расид</option>' +
@@ -1164,6 +1164,12 @@
       '</div>';
     }
     container.innerHTML = html;
+  }
+
+  function handleTrackInput(el) {
+    var idx = parseInt(el.getAttribute('data-idx'), 10);
+    var field = el.getAttribute('data-field');
+    editTrackField(idx, field, el.value);
   }
 
   function editTrackField(idx, field, val) {
